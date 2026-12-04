@@ -175,7 +175,7 @@ h1{margin:0;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em
 .legend2{flex:1 1 190px;display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
 .lg{width:100%;min-height:36px;display:grid;grid-template-columns:12px 1fr auto 42px;align-items:center;gap:10px;padding:4px 8px;border:0;border-radius:8px;background:transparent;font-size:13.5px;text-align:left;animation:fade .5s both;transition:background .2s,opacity .2s}
 .lg:hover,.lg:focus-visible,.lg.on{background:var(--fill)}
-.lg .sw{width:12px;height:12px;border-radius:3px}
+.lg .sw{width:12px;height:12px;border-radius:4px}
 .lg .v{font-weight:600;font-variant-numeric:tabular-nums}
 .lg .p{color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
 .donut.dim .seg:not(.on){opacity:.2}
@@ -699,7 +699,7 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
         <div class="ph"><div><h2 id="mixTitle">Output by product</h2><p>Last 7 days · point at a product</p></div></div>
         <div id="donut" class="donut">
           <svg width="176" height="176" viewBox="0 0 200 200" role="img" aria-label="1,871 units in total. The list beside it gives each product." style="flex:0 0 auto">
-            <circle cx="100" cy="100" r="76" fill="none" stroke="#eef3f4" stroke-width="22"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="#edf2f9" stroke-width="28"/>
             <g id="donutSegs"></g>
             <text id="dcNum" x="100" y="105" text-anchor="middle" font-size="32" font-weight="600" fill="#0e1b20">1,871</text>
             <text id="dcLab" x="100" y="128" text-anchor="middle" font-size="12.5" fill="#52636a">units this week</text>
@@ -1066,13 +1066,13 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
   }
   // move one number from where it is to a new value (tooltip, donut centre)
   const tweens = new WeakMap();
-  function tween(el, from, to, dur, show) {
+  function tween(el, from, to, dur, show, steady) {
     cancelAnimationFrame(tweens.get(el));
     if (reduce || dur <= 0) { show(to); return; }
     const t0 = performance.now();
     const step = (now) => {
       const x = Math.min(1, (now - t0) / dur);
-      show(from + (to - from) * ease(x));
+      show(from + (to - from) * (steady ? x : ease(x)));
       if (x < 1) tweens.set(el, requestAnimationFrame(step));
     };
     tweens.set(el, requestAnimationFrame(step));
@@ -1205,20 +1205,23 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
   }
 
   // output by product: donut that sweeps round one slice after another
-  const PRODUCTS = [['Wall panels', 820, '#00879b'], ['Ceiling panels', 460, '#6a4ce2'], ['FFUs', 240, '#2f9e5a'], ['Doors & windows', 180, '#2f6fd0'], ['Pass boxes', 110, '#d1528f'], ['Air showers', 61, '#c9a100']];
+  // one blue family, darkest for the biggest product, plus one small warm accent
+  const PRODUCTS = [['Wall panels', 820, '#172881'], ['Ceiling panels', 460, '#1745c2'], ['FFUs', 240, '#0d71dd'], ['Doors & windows', 180, '#2f99e8'], ['Pass boxes', 110, '#6abbeb'], ['Air showers', 61, '#f58428']];
+  const tint = (c) => mix(c, '#ffffff', 0.3);
   const TOTAL = PRODUCTS.reduce((a, p) => a + p[1], 0);
   let dcNow = 0;
   const showDc = (x) => { dcNow = x; $('#dcNum').textContent = Math.round(x).toLocaleString('en-US'); };
   function renderDonut() {
     const SWEEP = 1.4;
-    let segs = '', start = 0;
+    // each slice gets a soft light-to-dark sheen, lit from the top left
+    let segs = '<defs>' + PRODUCTS.map(([, , c], i) => `<linearGradient id="dg${i}" gradientUnits="userSpaceOnUse" x1="170" y1="30" x2="30" y2="170"><stop offset="0" stop-color="${tint(c)}"/><stop offset=".75" stop-color="${c}"/></linearGradient>`).join('') + '</defs>', start = 0;
     PRODUCTS.forEach(([, v, c], i) => {
-      const pct = (v / TOTAL) * 100, len = Math.max(0.2, pct - 0.7);
-      segs += `<circle class="seg" data-i="${i}" cx="100" cy="100" r="76" fill="none" stroke="${c}" stroke-width="22" pathLength="100" stroke-dasharray="${len.toFixed(2)} ${(100 - len).toFixed(2)}" stroke-dashoffset="${(-(start + 0.35)).toFixed(2)}" transform="rotate(-90 100 100)" style="animation-duration:${((pct / 100) * SWEEP).toFixed(3)}s;animation-delay:${(0.45 + (start / 100) * SWEEP).toFixed(3)}s"/>`;
+      const pct = (v / TOTAL) * 100, len = Math.max(0.2, pct - 0.8);
+      segs += `<circle class="seg" data-i="${i}" cx="100" cy="100" r="74" fill="none" stroke="url(#dg${i})" stroke-width="28" pathLength="100" stroke-dasharray="${len.toFixed(2)} ${(100 - len).toFixed(2)}" stroke-dashoffset="${(-(start + 0.35)).toFixed(2)}" transform="rotate(-90 100 100)" style="animation-duration:${((pct / 100) * SWEEP).toFixed(3)}s;animation-delay:${(0.45 + (start / 100) * SWEEP).toFixed(3)}s"/>`;
       start += pct;
     });
     $('#donutSegs').innerHTML = segs;
-    $('#donutLegend').innerHTML = PRODUCTS.map(([n, v, c], i) => `<li><button type="button" class="lg" data-i="${i}" style="animation-delay:${(0.6 + i * 0.12).toFixed(2)}s"><span class="sw" style="background:${c}"></span><span>${n.replace('&', '&amp;')}</span><span class="v">${v.toLocaleString('en-US')}</span><span class="p">${((v / TOTAL) * 100).toFixed(1)}%</span></button></li>`).join('');
+    $('#donutLegend').innerHTML = PRODUCTS.map(([n, v, c], i) => `<li><button type="button" class="lg" data-i="${i}" style="animation-delay:${(0.6 + i * 0.12).toFixed(2)}s"><span class="sw" style="background:linear-gradient(135deg,${tint(c)},${c} 75%)"></span><span>${n.replace('&', '&amp;')}</span><span class="v">${v.toLocaleString('en-US')}</span><span class="p">${((v / TOTAL) * 100).toFixed(1)}%</span></button></li>`).join('');
     $('#donut').classList.remove('dim');
     $('#dcLab').textContent = 'units this week';
     showDc(0);
@@ -1397,7 +1400,7 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
     lastW = $('#dotChart').clientWidth;
     countUp($('#pageProduction'));
     tipNow = 0;
-    later(() => tween($('#dcNum'), 0, TOTAL, 1400, showDc), 450);
+    later(() => tween($('#dcNum'), 0, TOTAL, 1400, showDc, true), 450);
     later(() => highlight(BEST), 1700);
   }
   let rT = null;
