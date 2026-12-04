@@ -312,6 +312,116 @@ body{word-spacing:.05em}
 .trend svg{display:block;width:100%;height:auto;overflow:visible}
 .glow{filter:drop-shadow(0 0 6px rgba(255,170,100,.9))}
 @media(max-width:860px){.promo{display:none}.me{margin-top:0}}
+/* ===== added pages: rooms, alerts, assistant, search ===== */
+.seg button{padding:0 12px;white-space:nowrap}
+.seg em{font-style:normal;margin-left:6px;font-size:12px;opacity:.65}
+.tools .seg{max-width:100%;overflow-x:auto}
+.ghost.sm{min-height:38px;margin:0;padding:0 12px 0 14px;font-size:13px;gap:4px}
+.tip small{font-size:12px;font-weight:500;color:rgba(255,255,255,.75)}
+#rcTip{transition:none}
+#dashPlan .room.flash .rf{animation:rflash .55s ease 3}
+@keyframes rflash{50%{fill:#9fd8e2}}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:24px}
+.rcard{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:18px 20px 16px;border:0;border-radius:20px;background:#fff;box-shadow:var(--shadow);text-align:left;transition:box-shadow .2s,transform .2s}
+.rcard:hover{transform:translateY(-2px)}
+.rcard[aria-pressed="true"]{box-shadow:0 0 0 2px #2f5fe0,var(--shadow)}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rtop b{font-size:16px;font-weight:700}
+.rsub{font-size:12.5px;color:var(--mut)}
+.rval{margin-top:10px;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rval small{font-size:13px;font-weight:500;color:var(--mut);margin-left:4px;letter-spacing:0}
+.rspark{display:block;width:100%;height:36px;margin-top:10px;overflow:visible}
+.rmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--accs);color:#07606e}
+.pill.warn{background:#fbecd9;color:#8a4a00}
+.star .pill.ok{background:rgba(95,224,238,.18);color:#c4f5fa}
+.star .pill.warn{background:rgba(255,176,112,.2);color:#ffd2a6}
+.meters{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.meter p{display:flex;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:13px;color:rgba(255,255,255,.78)}
+.meter b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter b small{font-size:12px;font-weight:500;color:rgba(255,255,255,.7)}
+.mtrack{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.mtrack .band{position:absolute;top:0;bottom:0;border-radius:4px;background:rgba(95,224,238,.4)}
+.mtrack .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#5fe0ee,#7aa2ff);animation:fillW 1.2s cubic-bezier(.2,.7,.2,1) both}
+.mtrack .mk{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 10px rgba(95,224,238,.8);animation:mk 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mk{from{left:0;opacity:0}}
+.meter>small{display:block;margin-top:7px;font-size:12px;color:rgba(255,255,255,.68)}
+.sgh{margin:20px 0 8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.star .sgh{color:rgba(255,255,255,.66)}
+.ffus{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.ffu{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);font-size:12px;animation:rise .5s both}
+.ffu b{font-size:12.5px}
+.ffu small{color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.ffu.warn{background:rgba(255,176,112,.16);border-color:#ffb070}
+.ffu em{font-style:normal;font-weight:700;color:#ffd2a6;display:flex;align-items:center;gap:4px}
+.alist{display:flex;flex-direction:column;gap:12px}
+.acard{display:flex;gap:14px;padding:16px 18px;border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.acard.flash{animation:flashRing 2s ease}
+@keyframes flashRing{0%,65%{box-shadow:0 0 0 3px #2f5fe0,var(--shadow)}}
+.sev{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.s-high .sev{background:#fbecd9;color:#9a5200}
+.s-med .sev{background:#e8edff;color:#2f4fc0}
+.s-low .sev{background:var(--accs);color:#07606e}
+.abody{flex:1}
+.atop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.atop h3{margin:0;font-size:15.5px;font-weight:700}
+.ameta{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.ameta b{font-weight:700}
+.s-high .ameta b{color:#9a5200}
+.s-med .ameta b{color:#2f4fc0}
+.s-low .ameta b{color:#07606e}
+.atext{margin:8px 0 0;font-size:14px}
+.atext em{font-style:normal;color:var(--mut)}
+.aacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.stp.open{background:#fbecd9;color:#8a4a00}
+.stp.ack{background:#e8edff;color:#2f4fc0}
+.stp.done{background:#e3f5ea;color:#1d6b3c}
+.empty{margin:0;padding:40px 20px;border-radius:20px;background:#fff;box-shadow:var(--shadow);text-align:center;color:var(--mut)}
+.bign{margin:16px 0 4px;font-size:14px;color:rgba(255,255,255,.78)}
+.bign b{display:block;font-size:52px;line-height:1;font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:6px}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:13.5px;text-align:left}
+.tgl i{flex:0 0 40px;height:24px;border-radius:12px;background:rgba(255,255,255,.22);position:relative;transition:background .2s}
+.tgl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.tgl[aria-checked="true"] i{background:#2fc4d6}
+.tgl[aria-checked="true"] i::after{transform:translateX(16px)}
+.chat.big{min-height:320px;max-height:min(58vh,520px)}
+.sugg{display:flex;flex-direction:column}
+.sugg .sgh:first-child{margin-top:12px}
+.sq{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:transparent;font-size:14px;text-align:left}
+.sq:hover,.sq:focus-visible{background:var(--fill);color:var(--acc)}
+.sq svg{flex:0 0 auto;color:var(--mut)}
+.cmdk{width:min(600px,calc(100vw - 24px));margin:12vh auto auto;border:0;border-radius:20px;padding:0;color:var(--ink);box-shadow:0 30px 80px -20px rgba(12,23,38,.6);overflow:hidden}
+.cmdk::backdrop{background:rgba(12,23,38,.45);backdrop-filter:blur(3px)}
+.cmdk[open]{animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
+.ckin{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mut)}
+.ckin input{flex:1;height:44px;border:0;outline:0;background:none;font-size:16px;color:var(--ink)}
+kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(--line);background:var(--fill);font:600 11px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--mut)}
+#ckList{list-style:none;margin:0;padding:8px;max-height:min(52vh,420px);overflow-y:auto}
+#ckList li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
+#ckList li[aria-selected="true"]{background:var(--fill)}
+.ckt{font-size:14.5px;font-weight:600}
+.ckt small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.ckk{flex:0 0 auto;font-size:11.5px;font-weight:600;color:#07606e;background:var(--accs);padding:2px 9px;border-radius:999px}
+.ckfoot{display:flex;gap:16px;margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+#ckList .ckempty{display:block;cursor:default;color:var(--mut);font-size:14px}
+@media(max-width:600px){.ckfoot{display:none}.acard{padding:14px}.sev{flex-basis:34px;height:34px}}
+.bub{animation:none}
+.rhit{fill:transparent;cursor:pointer}
+.rhit:hover{fill:rgba(47,95,224,.07)}
+/* sparklines are stretched to the card width, so their draw-in uses a longer dash */
+.spark .draw,.rspark .draw{stroke-dasharray:2 2;animation-name:sdraw}
+@keyframes sdraw{from{stroke-dashoffset:2}to{stroke-dashoffset:0}}
+#roomChart{flex:1 1 0;min-height:264px;margin:0}
+.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.rstats div{padding:10px 12px;border-radius:14px;background:var(--fill)}
+.rstats span{display:block;font-size:12px;color:var(--mut)}
+.rstats b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rstats small{font-size:11.5px;font-weight:500;color:var(--mut)}
+.chat.big{flex:1 1 0;max-height:none}
+@media(max-width:860px){.nav button{flex:0 0 auto}}
+@media(max-width:600px){.rstats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -356,7 +466,7 @@ body{word-spacing:.05em}
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
           <label for="keep" style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer"><input id="keep" type="checkbox" style="width:18px;height:18px;margin:0;accent-color:#0b7a8c">Keep me signed in</label>
-          <a href="#" style="font-size:14px;padding:12px 0">Forgot password?</a>
+          <a href="#" id="forgotLink" style="font-size:14px;padding:12px 0">Forgot password?</a>
         </div>
         <button id="signinBtn" class="btn" type="submit"><span id="signinSpin" class="spinner" hidden></span><span id="signinLabel">Sign in</span></button>
       </form>
@@ -374,10 +484,10 @@ body{word-spacing:.05em}
     </a>
     <nav class="nav" aria-label="Main">
       <button type="button" class="tab" data-page="overview" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Overview</button>
-      <button type="button" class="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4h17v16h-17zM3.5 12h8M11.5 4v5M11.5 15v5M15 12h5.5"/></svg>Rooms</button>
+      <button type="button" class="tab" data-page="rooms"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4h17v16h-17zM3.5 12h8M11.5 4v5M11.5 15v5M15 12h5.5"/></svg>Rooms</button>
       <button type="button" class="tab" data-page="production"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V6h3l1 14zM3 20h18"/></svg>Production</button>
-      <button type="button" class="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>Alerts<span class="count" aria-label="1 new">1</span></button>
-      <button type="button" class="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8zM18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg>AI Assistant</button>
+      <button type="button" class="tab" data-page="alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>Alerts<span class="count" id="navCount" aria-label="2 open">2</span></button>
+      <button type="button" class="tab" data-page="assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8zM18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg>AI Assistant</button>
     </nav>
     <div class="promo a-rise" style="animation-delay:.5s">
       <span class="pi" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8zM18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
@@ -397,7 +507,7 @@ body{word-spacing:.05em}
     <div class="topbar">
       <div class="a-rise" style="animation-delay:.1s">
         <h1>Cleanroom Overview</h1>
-        <p class="greet">Good morning, Mr Tan. All rooms are within ISO 7 today.</p>
+        <p class="greet" id="ovGreet">Good afternoon, Mr Tan. All 4 rooms are within ISO 7 today · showing Room B2.</p>
       </div>
       <div class="tools a-rise" style="animation-delay:.16s">
         <div class="seg" role="group" aria-label="Room">
@@ -407,40 +517,40 @@ body{word-spacing:.05em}
           <button type="button" class="roomBtn" data-room="B1" aria-pressed="false">B1</button>
           <button type="button" class="roomBtn" data-room="B2" aria-pressed="true">B2</button>
         </div>
-        <button type="button" class="ib" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
-        <button type="button" class="ib" aria-label="Alerts, 1 new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button>
+        <button type="button" class="ib openSearch" aria-label="Search (Ctrl+K)" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+        <button type="button" class="ib openAlerts" aria-label="Alerts, 2 open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i class="bdot"></i></button>
       </div>
     </div>
 
     <section class="kpis" aria-label="Live conditions">
       <div class="kpi a-rise" style="animation-delay:.22s">
         <p class="lab" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7" cy="8" r="1.8"/><circle cx="14" cy="6" r="1.3"/><circle cx="17.5" cy="12" r="2"/><circle cx="9.5" cy="14" r="1.4"/><circle cx="6" cy="18.5" r="1.1"/><circle cx="14.5" cy="18" r="1.6"/></svg>Particles ≥0.5µm</p>
-        <p class="val"><span data-to="41200" data-sep="1" data-delay="400">41,200</span><small>/m³</small></p>
+        <p class="val"><span id="kP" data-to="41200" data-sep="1" data-delay="400">41,200</span><small>/m³</small></p>
         <p class="note">ISO 7 limit 352,000</p>
-        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path class="a-fade" d="M0 32C20 33 35 31 55 32S90 30 110 31 140 29 160 28L160 42L0 42Z" fill="url(#gArea)" style="animation-delay:1.2s"/><path class="draw" pathLength="1" d="M0 32C20 33 35 31 55 32S90 30 110 31 140 29 160 28" fill="none" stroke="url(#gLine)" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:.6s"/><path class="draw" pathLength="1" d="M160 28C172 26 185 16 200 8" fill="none" stroke="#b86400" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.8s;animation-duration:.6s"/></svg>
+        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path id="spA" class="a-fade" d="M0 32C20 33 35 31 55 32S90 30 110 31 140 29 160 28L160 42L0 42Z" fill="url(#gArea)" style="animation-delay:1.2s"/><path id="spL" class="draw" pathLength="1" d="M0 32C20 33 35 31 55 32S90 30 110 31 140 29 160 28" fill="none" stroke="url(#gLine)" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:.6s"/><path id="spR" class="draw" pathLength="1" d="M160 28C172 26 185 16 200 8" fill="none" stroke="#b86400" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.8s;animation-duration:.6s"/></svg>
       </div>
       <div class="kpi a-rise" style="animation-delay:.3s">
         <p class="lab" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 15.5V9"/></svg>Temperature</p>
-        <p class="val"><span data-to="21.4" data-dec="1" data-delay="400">21.4</span><small>°C</small></p>
+        <p class="val"><span id="kT" data-to="21.4" data-dec="1" data-delay="400">21.4</span><small>°C</small></p>
         <p class="note">Target 20–22 °C</p>
         <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="12" width="200" height="22" fill="#eef3fa"/><path class="draw" pathLength="1" d="M0 24C20 22 40 26 60 24S100 21 120 23 160 26 200 22" fill="none" stroke="url(#gLine)" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:.7s"/></svg>
       </div>
       <div class="kpi a-rise" style="animation-delay:.38s">
         <p class="lab" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.7a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/></svg>Humidity</p>
-        <p class="val"><span data-to="46" data-delay="400">46</span><small>%RH</small></p>
+        <p class="val"><span id="kH" data-to="46" data-delay="400">46</span><small>%RH</small></p>
         <p class="note">Stable</p>
         <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M0 24C15 24 18 17 33 17S50 24 66 24 82 17 100 17 116 24 133 24 150 17 166 17 183 24 200 23" fill="none" stroke="url(#gLine)" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:.8s"/></svg>
       </div>
       <div class="kpi a-rise" style="animation-delay:.46s">
         <p class="lab" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/></svg>Pressure difference</p>
-        <p class="val"><span data-to="12.5" data-dec="1" data-prefix="+" data-delay="400">+12.5</span><small>Pa</small></p>
+        <p class="val"><span id="kPr" data-to="12.5" data-dec="1" data-prefix="+" data-delay="400">+12.5</span><small>Pa</small></p>
         <p class="note">Room vs corridor</p>
         <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path id="pressBars" class="grow" d="" stroke="url(#gLine)" stroke-width="4" vector-effect="non-scaling-stroke" style="animation-delay:.9s"/></svg>
       </div>
       <div class="kpi a-rise" style="animation-delay:.54s">
         <p class="lab" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 4l16 16M20 4L4 20"/></svg>Filter fan units</p>
         <p class="val"><span data-to="118" data-delay="400">118</span><small>/ 120 online</small></p>
-        <p class="note">2 offline</p>
+        <p class="note">Whole site · 2 offline</p>
         <svg class="a-fade" viewBox="0 0 112 24" aria-hidden="true" style="display:block;width:100%;max-width:210px;height:auto;margin-top:auto;padding-top:10px;animation-delay:1s"><path id="ffuOff" d="" stroke="#c4ced2" stroke-width="3" stroke-linecap="round"/><path id="ffuOn" d="" stroke="url(#gLine)" stroke-width="3" stroke-linecap="round"/></svg>
       </div>
     </section>
@@ -463,18 +573,18 @@ body{word-spacing:.05em}
       <section class="panel assist star a-rise" style="animation-delay:.6s" aria-labelledby="aiTitle">
         <div class="ph" style="justify-content:flex-start;gap:10px">
           <span class="aiico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8zM18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
-          <div><h2 id="aiTitle">AI Insight</h2><p>Room B2</p></div>
+          <div><h2 id="aiTitle">AI Insight</h2><p id="aiRoom">Room B2</p></div>
         </div>
         <div class="bubble">
-          <span class="sr">Particle count in Room B2 rising since 14:10. Check filter FFU-07.</span>
+          <span class="sr" id="aiSr">Particle count in Room B2 rising since 14:10. Check filter FFU-07.</span>
           <span id="aiText" class="typed" aria-hidden="true">Particle count in Room B2 rising since 14:10. Check filter FFU-07.</span>
         </div>
-        <ul class="facts">
+        <ul class="facts" id="aiFacts">
           <li><span>Room</span><b>B2</b></li>
           <li><span>Rising since</span><b>14:10</b></li>
           <li><span>Filter to check</span><b>FFU-07</b></li>
         </ul>
-        <div class="trend">
+        <div class="trend" id="aiTrend">
           <p><span>Particles in B2 · last 2 hours</span><b>+18% since 14:10</b></p>
           <svg viewBox="0 0 300 78" aria-hidden="true">
             <path class="a-fade" d="M0 54C25 55 45 52 70 54S115 51 140 53 165 52 172 51C200 48 225 40 250 31S285 18 296 14L296 78L0 78Z" fill="url(#gStar)" style="animation-delay:1.4s"/>
@@ -485,12 +595,12 @@ body{word-spacing:.05em}
             <circle class="a-fade glow" cx="296" cy="14" r="4.5" fill="#ffb070" stroke="#fff" stroke-width="1.5" style="animation-delay:2.7s"/>
           </svg>
         </div>
-        <button id="showFfu" type="button" class="ghost" style="margin-top:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Show FFU-07 on floor plan</button>
+        <button id="showFfu" type="button" class="ghost" style="margin-top:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="showFfuLab">Show FFU-07 on floor plan</span></button>
       </section>
     </div>
 
     <section class="panel prod a-rise" style="animation-delay:.75s" aria-labelledby="prodTitle">
-      <div class="ph"><div><h2 id="prodTitle">Production today</h2><p>3 job orders</p></div></div>
+      <div class="ph"><div><h2 id="prodTitle">Production today</h2><p>3 job orders</p></div><button type="button" class="ghost sm" data-go="production">View production<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <div class="pbody">
         <div class="jobs" role="table" aria-label="Job orders">
           <div class="jr hd" role="row"><span role="columnheader">Job order</span><span role="columnheader">Product</span><span role="columnheader">Progress</span><span role="columnheader" style="text-align:right">Status</span></div>
@@ -510,6 +620,36 @@ body{word-spacing:.05em}
     </section>
    </div>
 
+   <!-- ===================== ROOMS ===================== -->
+   <div class="inner" id="pageRooms" hidden>
+    <div class="topbar">
+      <div class="a-rise" style="animation-delay:.05s">
+        <h1>Rooms</h1>
+        <p class="greet">4 cleanrooms · ISO 7 · new readings every 10 minutes. Pick a room to see its day.</p>
+      </div>
+      <div class="tools a-rise" style="animation-delay:.1s"><span class="live"><i></i>Live from 16 sensors</span><button type="button" class="ib openSearch" aria-label="Search (Ctrl+K)" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="ib openAlerts" aria-label="Alerts, 2 open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i class="bdot"></i></button></div>
+    </div>
+    <div id="roomCards" class="rcards" role="group" aria-label="Rooms"></div>
+    <div class="mid">
+      <section class="panel col a-rise" style="flex:3 1 520px;animation-delay:.35s" aria-labelledby="rdTitle">
+        <div class="ph">
+          <div><h2 id="rdTitle">Room B2 · Particles</h2><p id="rdSub">Today 06:00–14:30</p></div>
+          <div class="seg" role="group" aria-label="Reading"><button type="button" class="metBtn" data-m="p" aria-pressed="true">Particles</button><button type="button" class="metBtn" data-m="t" aria-pressed="false">Temp</button><button type="button" class="metBtn" data-m="h" aria-pressed="false">Humidity</button><button type="button" class="metBtn" data-m="pr" aria-pressed="false">Pressure</button></div>
+        </div>
+        <div id="roomChart" class="chartbox" tabindex="0" role="group" aria-label="Line chart of today's readings. Use the left and right arrow keys to read each value."></div>
+        <p id="rcLive" class="sr" aria-live="polite"></p>
+        <div id="rcStats" class="rstats"></div>
+      </section>
+      <section class="panel assist star a-rise" style="flex:2 1 340px;animation-delay:.45s" aria-labelledby="rnTitle">
+        <div class="ph"><div><h2 id="rnTitle">Room B2 now</h2><p>ISO 7 · live readings</p></div><span id="rnStatus"></span></div>
+        <div id="meters" class="meters"></div>
+        <p class="sgh">Filter fan units · airflow, target 0.45 m/s</p>
+        <div id="ffuTiles" class="ffus"></div>
+        <button id="rnShow" type="button" class="ghost" style="margin-top:18px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span id="rnShowLab">Show Room B2 on floor plan</span></button>
+      </section>
+    </div>
+   </div>
+
    <!-- ===================== PRODUCTION ===================== -->
    <div class="inner" id="pageProduction" hidden>
     <div class="topbar">
@@ -517,7 +657,7 @@ body{word-spacing:.05em}
         <h1>Production</h1>
         <p class="greet">Last 7 days. Output is up 9% on the week before.</p>
       </div>
-      <div class="tools a-rise" style="animation-delay:.1s"><span class="live"><i></i>Live from 14 machines</span></div>
+      <div class="tools a-rise" style="animation-delay:.1s"><span class="live"><i></i>Live from 14 machines</span><button type="button" class="ib openSearch" aria-label="Search (Ctrl+K)" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="ib openAlerts" aria-label="Alerts, 2 open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i class="bdot"></i></button></div>
     </div>
 
     <section class="kpis" aria-label="Today at a glance">
@@ -571,7 +711,7 @@ body{word-spacing:.05em}
 
     <div class="mid">
       <section class="panel col a-rise" style="flex:3 1 520px;animation-delay:.5s" aria-labelledby="mcTitle">
-        <div class="ph"><div><h2 id="mcTitle">Machine utilisation today</h2><p>6 key machines · bubble size shows utilisation</p></div></div>
+        <div class="ph"><div><h2 id="mcTitle">Machine utilisation today</h2><p>6 key machines · bubble size shows utilisation</p></div><button type="button" id="bubReplay" class="ghost sm" style="gap:6px;padding:0 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg>Replay</button></div>
         <div id="bubChart" class="chartbox"></div>
         <p id="bubNote" class="bnote" aria-live="polite"></p>
       </section>
@@ -582,15 +722,94 @@ body{word-spacing:.05em}
         </div>
         <div id="chat" class="chat" role="log" aria-live="polite"></div>
         <div id="chips" class="chips">
-          <button type="button" class="chip" data-q="0">Why is JO-1043 behind?</button>
-          <button type="button" class="chip" data-q="1">Which machine needs a check?</button>
-          <button type="button" class="chip" data-q="2">Enough material for next week?</button>
+          <button type="button" class="chip" data-k="jo">Why is JO-1043 behind?</button>
+          <button type="button" class="chip" data-k="machine">Which machine needs a check?</button>
+          <button type="button" class="chip" data-k="material">Enough material for next week?</button>
         </div>
         <form id="askForm" class="askrow">
           <label class="sr" for="askInput">Ask a question</label>
           <input id="askInput" class="input" type="text" autocomplete="off" placeholder="Ask about production…">
           <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
+      </section>
+    </div>
+   </div>
+
+   <!-- ===================== ALERTS ===================== -->
+   <div class="inner" id="pageAlerts" hidden>
+    <div class="topbar">
+      <div class="a-rise" style="animation-delay:.05s">
+        <h1>Alerts</h1>
+        <p class="greet" id="alGreet">Today · newest first</p>
+      </div>
+      <div class="tools a-rise" style="animation-delay:.1s">
+        <div class="seg" role="group" aria-label="Show alerts">
+          <button type="button" class="afBtn" data-f="all" aria-pressed="true">All<em>5</em></button><button type="button" class="afBtn" data-f="open" aria-pressed="false">Open<em>2</em></button><button type="button" class="afBtn" data-f="ack" aria-pressed="false">Acknowledged<em>1</em></button><button type="button" class="afBtn" data-f="done" aria-pressed="false">Resolved<em>2</em></button>
+        </div>
+        <button type="button" class="ib openSearch" aria-label="Search (Ctrl+K)" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      </div>
+    </div>
+    <div class="mid">
+      <section id="alertList" class="alist" aria-label="Alerts" style="flex:3 1 520px"></section>
+      <section class="panel assist star a-rise" style="flex:1 1 300px;align-self:flex-start;animation-delay:.25s" aria-labelledby="asTitle">
+        <div class="ph" style="justify-content:flex-start;gap:10px">
+          <span class="aiico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+          <div><h2 id="asTitle">Alert summary</h2><p>Today</p></div>
+        </div>
+        <p class="bign"><b id="asOpen">2</b>open alerts need action</p>
+        <ul class="facts" id="asFacts"></ul>
+        <p class="sgh">Notify me</p>
+        <button type="button" class="tgl" role="switch" aria-checked="true" data-t="WhatsApp messages for high alerts">WhatsApp for high alerts<i></i></button>
+        <button type="button" class="tgl" role="switch" aria-checked="true" data-t="The daily summary email">Daily summary email at 08:00<i></i></button>
+        <button type="button" class="tgl" role="switch" aria-checked="false" data-t="SMS for every alert">SMS for every alert<i></i></button>
+      </section>
+    </div>
+   </div>
+
+   <!-- ===================== AI ASSISTANT ===================== -->
+   <div class="inner" id="pageAssistant" hidden>
+    <div class="topbar">
+      <div class="a-rise" style="animation-delay:.05s">
+        <h1>AI Assistant</h1>
+        <p class="greet">Ask about rooms, production, machines and materials. In this demo the answers use sample data.</p>
+      </div>
+      <div class="tools a-rise" style="animation-delay:.1s"><button type="button" class="ib openSearch" aria-label="Search (Ctrl+K)" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button type="button" class="ib openAlerts" aria-label="Alerts, 2 open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><i class="bdot"></i></button></div>
+    </div>
+    <div class="mid">
+      <section class="panel assist star a-rise" style="flex:3 1 520px;animation-delay:.15s" aria-labelledby="ai2Title">
+        <div class="ph" style="justify-content:flex-start;gap:10px;flex-wrap:nowrap">
+          <span class="aiico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.8 4.7 4.7 1.8-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8zM18 14l.9 2.1 2.1.9-2.1.9L18 20l-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>
+          <div><h2 id="ai2Title">Chat</h2><p>Knows your rooms, machines and job orders</p></div>
+          <button type="button" id="chat2New" class="ghost sm" style="margin-left:auto;flex:0 0 auto;padding:0 14px">New chat</button>
+        </div>
+        <div id="chat2" class="chat big" role="log" aria-live="polite"></div>
+        <div id="chips2" class="chips">
+          <button type="button" class="chip" data-k="summary">What needs my attention today?</button>
+          <button type="button" class="chip" data-k="b2">Why are B2 particles rising?</button>
+          <button type="button" class="chip" data-k="oee">What is today's OEE?</button>
+        </div>
+        <form id="askForm2" class="askrow">
+          <label class="sr" for="askInput2">Ask a question</label>
+          <input id="askInput2" class="input" type="text" autocomplete="off" placeholder="Ask about rooms, machines, job orders…">
+          <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </section>
+      <section class="panel a-rise" style="flex:2 1 320px;animation-delay:.25s" aria-labelledby="sugTitle">
+        <div class="ph"><div><h2 id="sugTitle">Try asking</h2><p>Tap a question and the assistant answers it</p></div></div>
+        <div class="sugg">
+          <p class="sgh">Cleanroom</p>
+          <button type="button" class="sq" data-k="b2">Why are particles rising in Room B2?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="humidity">Is humidity OK in all rooms?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="rooms">How are the rooms today?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <p class="sgh">Production</p>
+          <button type="button" class="sq" data-k="jo">Why is JO-1043 behind?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="oee">What is today's OEE?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="scrap">How is the scrap rate?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <p class="sgh">Machines and materials</p>
+          <button type="button" class="sq" data-k="machine">Which machine needs a check?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="material">Enough material for next week?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="sq" data-k="energy">How much energy did we use today?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="ph" style="margin-top:22px"><div><h2>Today's insights</h2><p>From the daily AI summary</p></div></div>
+        <ol class="sumlist" style="padding:6px 0 0">
+          <li><button type="button" data-go="ffu"><span class="n warn">1</span><span><b>Room B2 particles rising</b><small>Since 14:10 · check filter FFU-07</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+          <li><button type="button" data-go="jo"><span class="n">2</span><span><b>JO-1043 is behind plan</b><small>Pass Box · 40% done vs 55% plan</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+          <li><button type="button" data-go="pb2"><span class="n">3</span><span><b>Press Brake 2 vibration high</b><small>Since 10:40 · utilisation 48%</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
+        </ol>
       </section>
     </div>
    </div>
@@ -609,12 +828,53 @@ body{word-spacing:.05em}
     <li><button type="button" data-go="pb2"><span class="n">3</span><span><b>Press Brake 2 vibration high</b><small>Since 10:40 · utilisation 48%</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>
   </ol>
 </dialog>
+<dialog id="cmdk" class="cmdk" aria-label="Search">
+  <div class="ckin">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+    <input id="ckInput" type="text" role="combobox" aria-expanded="true" aria-controls="ckList" aria-autocomplete="list" autocomplete="off" aria-label="Search" placeholder="Search rooms, job orders, machines, alerts…">
+    <kbd>Esc</kbd>
+  </div>
+  <ul id="ckList" role="listbox" aria-label="Results"></ul>
+  <p class="ckfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd> to search</span></p>
+</dialog>
 
 <script>
 {
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // repeatable "random" numbers, so the sample data looks the same on every visit
+  const seeded = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const replay = (el) => { el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = ''; };
+  const smooth = (p) => {
+    let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+    for (let i = 1; i < p.length - 1; i++) d += `Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0] + p[i + 1][0]) / 2).toFixed(1)} ${((p[i][1] + p[i + 1][1]) / 2).toFixed(1)}`;
+    const l = p[p.length - 1];
+    return d + `L${l[0].toFixed(1)} ${l[1].toFixed(1)}`;
+  };
+  const svgI = (s, w, body) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const IC = {
+    check: (s = 12) => svgI(s, 3, '<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    warn: (s = 12) => svgI(s, s > 14 ? 1.9 : 2.6, '<path d="M12 3.5L22 20.5H2z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
+    excl: (s = 20) => svgI(s, 1.9, '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/>'),
+    info: (s = 20) => svgI(s, 1.9, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>'),
+    eye: (s = 13) => svgI(s, 2.2, '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>')
+  };
+
+  /* ---------- sample data for the four rooms ---------- */
+  const ROOMS = {
+    A1: { p: 18400, t: 21.1, h: 45, pr: 14.2, watch: false, next: '12 Dec', trend: 'Stable',
+      ai: 'Room A1 is stable. Particles are 95% below the ISO 7 limit. No action needed today.' },
+    A2: { p: 22900, t: 21.6, h: 47, pr: 13.1, watch: false, next: '15 Dec', trend: 'Stable',
+      ai: 'Room A2 is stable. The corridor door opened 42 times today, a little above normal. Remind staff to keep it closed.' },
+    B1: { p: 27300, t: 20.8, h: 44, pr: 11.8, watch: false, next: '10 Dec', trend: 'Stable',
+      ai: 'Room B1 is stable. Humidity dipped to 41% RH at 06:20 and recovered by 06:45.' },
+    B2: { p: 41200, t: 21.4, h: 46, pr: 12.5, watch: true, next: 'Today', trend: '+18% since 14:10',
+      ai: 'Particle count in Room B2 rising since 14:10. Check filter FFU-07.' }
+  };
+  let room = 'B2';
+  const statusPill = (r) => `<span class="pill ${r.watch ? 'warn' : 'ok'}">${r.watch ? IC.warn() : IC.check()}${r.watch ? 'Watch' : 'In spec'}</span>`;
 
   /* ---------- blueprint floor plan ---------- */
   function planSVG(dark) {
@@ -745,16 +1005,18 @@ body{word-spacing:.05em}
       const e = t === 'Entry', [x, y] = XY(px, py, 0);
       s += `<text class="a-fade" style="animation-delay:1.15s;${halo}" x="${(x - (e ? 2 : 0)).toFixed(1)}" y="${(y + (e ? 3.5 : 0)).toFixed(1)}" text-anchor="${e ? 'end' : 'middle'}" font-size="10" fill="#52636a">${t}</text>`;
     });
+    // click targets on top of everything, so a click anywhere on a room's floor selects it
+    rooms.forEach((r) => { s += `<polygon class="rhit" data-room="${r.id}" points="${rect(r.x, r.y, r.x + W, r.y + H)}"><title>Room ${r.id}</title></polygon>`; });
     return s + '</svg>';
   }
   let planView = '3d';
-  const curRoom = () => { const b = $$('.roomBtn').find((x) => x.getAttribute('aria-pressed') === 'true'); return b ? b.dataset.room : 'B2'; };
+  const curRoom = () => room;
   function drawPlan() {
     const room = curRoom();
     $('#dashPlan').innerHTML = planView === '3d' ? plan3D(room) : planSVG(false);
     $('#dashPlan').parentElement.classList.toggle('iso', planView === '3d');
     selectRoom(room);
-    $$('#dashPlan .room').forEach((g) => g.addEventListener('click', () => selectRoom(g.getAttribute('data-room'))));
+    $$('#dashPlan .room, #dashPlan .rhit').forEach((g) => g.addEventListener('click', () => setRoom(g.getAttribute('data-room'))));
   }
   drawPlan();
   $$('.viewBtn').forEach((b) => b.addEventListener('click', () => {
@@ -828,7 +1090,54 @@ body{word-spacing:.05em}
     };
     typeTimer = setTimeout(step, delay);
   }
-  const typeAI = () => typeInto($('#aiText'), 'Particle count in Room B2 rising since 14:10. Check filter FFU-07.', 1000);
+  const typeAI = (delay = 1000) => typeInto($('#aiText'), ROOMS[room].ai, delay);
+
+  /* ---------- overview: readings and AI insight follow the selected room ---------- */
+  const SP_RISE = 'M0 32C20 33 35 31 55 32S90 30 110 31 140 29 160 28';
+  const sparkFlat = (id) => { const rnd = seeded(id.charCodeAt(0) * 7 + id.charCodeAt(1)); return smooth(Array.from({ length: 11 }, (_, i) => [i * 20, 30 + (rnd() - 0.5) * 6])); };
+  const KP = [['#kP', 'p'], ['#kT', 't'], ['#kH', 'h'], ['#kPr', 'pr']];
+  const shown = (el) => parseFloat(el.textContent.replace(/[^\d.-]/g, '')) || 0;
+  function setKpis(id, animate) {
+    const r = ROOMS[id], from = KP.map(([s]) => shown($(s)));
+    if (animate && raf) { cancelAnimationFrame(raf); raf = null; $$('#pageOverview [data-to]').forEach((el) => fmtNum(el, +el.dataset.to)); }
+    KP.forEach(([s, k], i) => {
+      const el = $(s);
+      el.dataset.to = r[k];
+      if (animate) tween(el, from[i], r[k], 700, (x) => fmtNum(el, x)); else fmtNum(el, r[k]);
+    });
+    // the amber rising end only shows for a room that is rising
+    const line = r.watch ? SP_RISE : sparkFlat(id);
+    $('#spL').setAttribute('d', line);
+    $('#spA').setAttribute('d', line + (r.watch ? 'L160 42L0 42Z' : 'L200 42L0 42Z'));
+    $('#spR').style.display = r.watch ? '' : 'none';
+    if (animate) [$('#spL'), $('#spR')].forEach(replay);
+  }
+  function trendSVG(id, d0) {
+    const r = ROOMS[id], D = (x) => `animation-delay:${(x - 0.9 + d0).toFixed(2)}s`;
+    const head = `<p><span>Particles in ${id} · last 2 hours</span><b${r.watch ? '' : ' style="color:#8be9f3"'}>${r.trend}</b></p>`;
+    if (r.watch) return head + `<svg viewBox="0 0 300 78" aria-hidden="true">
+            <path class="a-fade" d="M0 54C25 55 45 52 70 54S115 51 140 53 165 52 172 51C200 48 225 40 250 31S285 18 296 14L296 78L0 78Z" fill="url(#gStar)" style="${D(1.4)}"/>
+            <path class="draw" pathLength="1" d="M0 54C25 55 45 52 70 54S115 51 140 53 165 52 172 51" fill="none" stroke="#5fe0ee" stroke-width="2.2" stroke-linecap="round" style="${D(0.9)}"/>
+            <path class="draw" pathLength="1" d="M172 51C200 48 225 40 250 31S285 18 296 14" fill="none" stroke="#ffb070" stroke-width="2.6" stroke-linecap="round" style="${D(1.9)};animation-duration:.9s"/>
+            <line class="a-fade" x1="172" y1="6" x2="172" y2="74" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 3" style="${D(1.8)}"/>
+            <text class="a-fade" x="166" y="12" text-anchor="end" font-size="10" fill="rgba(255,255,255,.75)" style="${D(1.8)}">14:10</text>
+            <circle class="a-fade glow" cx="296" cy="14" r="4.5" fill="#ffb070" stroke="#fff" stroke-width="1.5" style="${D(2.7)}"/>
+          </svg>`;
+    const rnd = seeded(id.charCodeAt(0) * 13 + id.charCodeAt(1) * 5);
+    const pts = Array.from({ length: 13 }, (_, i) => [i * (296 / 12), 44 + (rnd() - 0.5) * 9]);
+    const d = smooth(pts), end = pts[12];
+    return head + `<svg viewBox="0 0 300 78" aria-hidden="true"><path class="a-fade" d="${d}L296 78L0 78Z" fill="url(#gStar)" style="${D(1.4)}"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="#5fe0ee" stroke-width="2.2" stroke-linecap="round" style="${D(0.9)}"/><circle class="a-fade" cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="4.5" fill="#5fe0ee" stroke="#fff" stroke-width="1.5" style="${D(2.1)}"/></svg>`;
+  }
+  function renderInsight(id, d0) {
+    const r = ROOMS[id];
+    $('#aiRoom').textContent = 'Room ' + id;
+    $('#aiSr').textContent = r.ai;
+    $('#aiText').textContent = r.ai;
+    const facts = r.watch ? [['Room', id], ['Rising since', '14:10'], ['Filter to check', 'FFU-07']] : [['Room', id], ['Status', 'Stable'], ['Next filter check', r.next]];
+    $('#aiFacts').innerHTML = facts.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
+    $('#aiTrend').innerHTML = trendSVG(id, d0);
+    $('#showFfuLab').textContent = r.watch ? 'Show FFU-07 on floor plan' : `Show Room ${id} on floor plan`;
+  }
 
   /* ---------- production page ---------- */
   let prodTimers = [];
@@ -929,26 +1238,83 @@ body{word-spacing:.05em}
   // machine utilisation: bubbles that pop in
   const MACH = [['CNC Punch', 91, 'Running normally'], ['Laser Cutter', 86, 'Running normally'], ['PU Panel Line', 79, 'Running normally'], ['Press Brake 1', 74, 'Running normally'], ['Spot Welder', 63, 'Waited 40 min for parts'], ['Press Brake 2', 48, 'Vibration high since 10:40']];
   const WARN = 5;
-  function renderBubbles() {
+  let bubRaf = null;
+  function renderBubbles(drop) {
+    cancelAnimationFrame(bubRaf);
     const box = $('#bubChart'), w = Math.max(280, Math.round(box.clientWidth)), wide = w >= 540;
     let pos, H;
-    if (wide) { const sx = w / 640; pos = [[70, 90], [175, 165], [285, 85], [390, 160], [490, 80], [575, 170]].map(([x, y]) => [x * sx, y]); H = 238; }
-    else { const a = w * 0.28, b = w * 0.72; pos = [[a, 62], [b, 112], [a, 182], [b, 232], [a, 297], [b, 342]]; H = 412; }
-    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="group" aria-label="Machine utilisation today" style="display:block;overflow:visible">`;
+    if (wide) { const sx = w / 640; pos = [[70, 90], [175, 165], [285, 85], [390, 160], [490, 80], [575, 170]].map(([x, y]) => [x * sx, y]); H = 244; }
+    else { const a = w * 0.28, b = w * 0.72; pos = [[a, 62], [b, 112], [a, 182], [b, 232], [a, 297], [b, 342]]; H = 418; }
+    const fall = !!drop && !reduce, balls = [];
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="group" aria-label="Machine utilisation today" style="display:block;overflow:visible"><clipPath id="bubClip"><rect x="-80" y="-2" width="${w + 160}" height="${H + 80}"/></clipPath>`;
     MACH.forEach(([n, v, note], i) => {
-      const [x, y] = pos[i], X = x.toFixed(1), r = 5.6 * Math.sqrt(v), warn = i === WARN, d = 0.35 + i * 0.12;
-      s += `<g class="bub${warn ? ' warn' : ''}" data-i="${i}" tabindex="0" role="img" aria-label="${n}: ${v}% utilisation. ${note}." style="animation-delay:${d.toFixed(2)}s">`;
+      const [x, y] = pos[i], X = x.toFixed(1), r = 5.6 * Math.sqrt(v), warn = i === WARN, d = 0.35 + i * 0.14;
+      const h0 = y + r + 8, land = d + Math.sqrt((2 * h0) / GRAV);
+      s += `<g class="bub${warn ? ' warn' : ''}" data-i="${i}" tabindex="0" role="img" aria-label="${n}: ${v}% utilisation. ${note}.">`;
+      s += `<ellipse class="bsh" cx="${X}" cy="${(y + r + 3).toFixed(1)}" rx="${(r * 0.72).toFixed(1)}" ry="3.6" fill="#0f1b2d" opacity="${fall ? 0 : 0.1}"/>`;
+      s += `<g clip-path="url(#bubClip)"><g class="bph"${fall ? ` transform="translate(0 ${(-h0).toFixed(1)})"` : ''}>`;
       s += `<circle class="bc" cx="${X}" cy="${y}" r="${r.toFixed(1)}"/>`;
       s += `<text x="${X}" y="${y - 7}" text-anchor="middle" font-size="11.5" fill="#52636a">${n}</text>`;
-      s += `<text x="${X}" y="${y + 16}" text-anchor="middle" font-size="21" font-weight="600" fill="#0e1b20"><tspan data-to="${v}" data-delay="${Math.round(d * 1000)}" data-dur="1100">${v}</tspan><tspan font-size="13" fill="#52636a">%</tspan></text>`;
-      if (warn) s += `<g transform="translate(${X} ${(y + r + 14).toFixed(1)})"><rect x="-50" y="-11" width="100" height="22" rx="11" fill="#fbecd9"/><path d="M-41 4.5l5-9 5 9z" fill="none" stroke="#8a4a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M-36 -1.6v2.6M-36 3.3v.1" stroke="#8a4a00" stroke-width="1.3" stroke-linecap="round"/><text x="-27" y="4" font-size="11" font-weight="600" fill="#8a4a00">Needs check</text></g>`;
+      s += `<text x="${X}" y="${y + 16}" text-anchor="middle" font-size="21" font-weight="600" fill="#0e1b20"><tspan data-to="${v}" data-delay="${Math.round((fall ? land : d) * 1000)}" data-dur="1100">${v}</tspan><tspan font-size="13" fill="#52636a">%</tspan></text>`;
+      s += '</g></g>';
+      if (warn) s += `<g class="a-fade" style="animation-delay:${(land + 0.9).toFixed(2)}s" transform="translate(${X} ${(y + r + 20).toFixed(1)})"><rect x="-50" y="-11" width="100" height="22" rx="11" fill="#fbecd9"/><path d="M-41 4.5l5-9 5 9z" fill="none" stroke="#8a4a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M-36 -1.6v2.6M-36 3.3v.1" stroke="#8a4a00" stroke-width="1.3" stroke-linecap="round"/><text x="-27" y="4" font-size="11" font-weight="600" fill="#8a4a00">Needs check</text></g>`;
       s += '</g>';
+      balls.push({ i, x, by: y + r, r, t0: d, h: h0, v: 0, s: 0, sv: 0, rest: false, done: false });
     });
     box.innerHTML = s + '</svg>';
     $$('#bubChart .bub').forEach((g) => {
       const go = () => noteFor(+g.dataset.i);
       g.addEventListener('mouseenter', go); g.addEventListener('focus', go); g.addEventListener('click', go);
     });
+    if (fall) dropBubbles(balls);
+  }
+  /* Real-ball physics for the bubbles.
+     Gravity pulls each one down faster and faster. When it lands it keeps about half its
+     speed (BOUNCE), so every bounce is lower than the one before. It stretches a little while
+     falling fast, squashes when it hits, then wobbles like jelly until it is still.
+     The soft shadow under it gets darker and wider as the bubble comes close to the ground. */
+  const GRAV = 1800, BOUNCE = 0.52, WOB_K = 520, WOB_C = 15;
+  function dropBubbles(balls) {
+    const nodes = balls.map((b) => { const g = $(`#bubChart .bub[data-i="${b.i}"]`); return [g.querySelector('.bph'), g.querySelector('.bsh')]; });
+    let last = null, T = 0;
+    const frame = (now) => {
+      if (last === null) last = now;
+      const dt = Math.min(0.034, (now - last) / 1000);
+      last = now; T += dt;
+      let live = false;
+      balls.forEach((b, k) => {
+        if (b.done) return;
+        live = true;
+        if (T < b.t0) return;
+        const n = 4, h = dt / n;
+        for (let q = 0; q < n; q++) {
+          if (!b.rest) {
+            b.v -= GRAV * h; b.h += b.v * h;
+            if (b.h <= 0) {
+              const hit = -b.v;
+              b.h = 0;
+              b.sv += Math.min(4.2, hit * 0.0048);            // harder landing, bigger squash
+              if (hit * BOUNCE < 45) { b.rest = true; b.v = 0; } else b.v = hit * BOUNCE;
+            }
+          }
+          b.sv += (-WOB_K * b.s - WOB_C * b.sv) * h; b.s += b.sv * h;   // jelly wobble (a damped spring)
+        }
+        b.s = Math.max(-0.22, Math.min(0.22, b.s));
+        const st = b.rest ? 1 : 1 + Math.min(0.08, Math.abs(b.v) / 10000);   // stretch while moving fast
+        const sx = (1 + b.s) / st, sy = (1 - b.s) * st, near = 1 / (1 + b.h / 70);
+        if (b.rest && Math.abs(b.s) < 0.002 && Math.abs(b.sv) < 0.03) {
+          b.done = true;
+          nodes[k][0].removeAttribute('transform');
+          nodes[k][1].setAttribute('opacity', '0.1'); nodes[k][1].setAttribute('rx', (b.r * 0.72).toFixed(1));
+          return;
+        }
+        nodes[k][0].setAttribute('transform', `translate(0 ${(-b.h).toFixed(2)}) translate(${b.x.toFixed(1)} ${b.by.toFixed(1)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(${(-b.x).toFixed(1)} ${(-b.by).toFixed(1)})`);
+        nodes[k][1].setAttribute('opacity', (0.02 + 0.08 * near).toFixed(3));
+        nodes[k][1].setAttribute('rx', (b.r * (0.3 + 0.42 * near) * (1 + b.s)).toFixed(1));
+      });
+      bubRaf = live ? requestAnimationFrame(frame) : null;
+    };
+    bubRaf = requestAnimationFrame(frame);
   }
   function noteFor(i) {
     const [n, v, note] = MACH[i];
@@ -956,50 +1322,77 @@ body{word-spacing:.05em}
     $('#bubNote').innerHTML = `<b>${n}</b> · ${v}% · ran ${(v * 0.08).toFixed(1)} h of 8 h · ${note}`;
   }
 
-  // ask AI
-  const QA = [
-    ['Why is JO-1043 behind?', 'JO-1043 (Pass Box) is 40% done against a plan of 55%. Bending is the bottleneck: Press Brake 2 ran at only 48% today because of high vibration. Moving 20 parts to Press Brake 1 would win back about half a day.'],
-    ['Which machine needs a check?', 'Press Brake 2. Its vibration has been above normal since 10:40, and utilisation dropped to 48%. Book a check before the night shift. The other machines are running normally.'],
-    ['Enough material for next week?', 'Mostly yes. Steel sheet covers 6 working days. PU foam chemicals cover only 3 days, so raise a purchase request today to avoid a stop on Wednesday.']
-  ];
-  const DEMO_ANSWER = 'In the live system I would answer this from your ERP and machine data. In this demo, try one of the suggested questions.';
-  let chatBusy = false;
-  const setChips = (off) => $$('#chips .chip').forEach((c) => { c.disabled = off; });
-  const chatEnd = () => { const c = $('#chat'); c.scrollTop = c.scrollHeight; };
-  function chatReset() {
-    chatBusy = false; setChips(false);
-    $('#chat').innerHTML = '<div class="msg ai">Hi Mr Tan. Ask me anything about today’s production.</div>';
-    $('#askInput').value = '';
+  // ask AI (the same assistant is used on the Production page and the AI Assistant page)
+  const QA = {
+    jo: ['Why is JO-1043 behind?', 'JO-1043 (Pass Box) is 40% done against a plan of 55%. Bending is the bottleneck: Press Brake 2 ran at only 48% today because of high vibration. Moving 20 parts to Press Brake 1 would win back about half a day.'],
+    machine: ['Which machine needs a check?', 'Press Brake 2. Its vibration has been above normal since 10:40, and utilisation dropped to 48%. Book a check before the night shift. The other machines are running normally.'],
+    material: ['Enough material for next week?', 'Mostly yes. Steel sheet covers 6 working days. PU foam chemicals cover only 3 days, so raise a purchase request today to avoid a stop on Wednesday.'],
+    b2: ['Why are particles rising in Room B2?', 'Particles in Room B2 are up 18% since 14:10, to 41,200 per m³. That is still far below the ISO 7 limit of 352,000, but the trend points to filter FFU-07: its airflow is 0.31 m/s against a target of 0.45. Check or replace that filter before the night shift.'],
+    humidity: ['Is humidity OK in all rooms?', 'Yes. All four rooms are between 44 and 47% RH, inside the 40–55% target. Room B1 dipped to 41% at 06:20 and recovered by 06:45.'],
+    rooms: ['How are the rooms today?', 'All four rooms are within ISO 7. Temperature is 20.8 to 21.6 °C (target 20–22) and pressure is +11.8 to +14.2 Pa, above the +10 Pa minimum. Only Room B2 needs a look: particles are rising and filter FFU-07 should be checked.'],
+    oee: ["What is today's OEE?", 'OEE is 81% today: availability 90%, performance 93% and quality 97%. Press Brake 2 is the biggest loss. Fixing its vibration would lift OEE to about 85%.'],
+    scrap: ['How is the scrap rate?', 'Scrap is 1.8% today and has stayed near the 2% target all week. Monday was the worst day at 2.4%, mostly from PU panel trimming.'],
+    energy: ['How much energy did we use today?', '1,240 kWh so far, 6% less than the same day last week. The PU panel line and the air handling units use about 60% of it.'],
+    summary: ['What needs my attention today?', 'Three things. 1) Room B2 particles are rising since 14:10: check filter FFU-07. 2) JO-1043 is behind plan, 40% done against 55%. 3) Press Brake 2 vibration is high: book a check before the night shift.']
+  };
+  const KEYS = [['jo', /jo-?\s?1043|behind|late|delay/], ['b2', /\bb2\b|particle|ffu|filter|dust/], ['humidity', /humid|\brh\b|moist/], ['machine', /machine|press|brake|vibrat|mainten|breakdown/], ['material', /material|stock|steel|foam|purchase|inventory/], ['oee', /oee|efficien|availab/], ['scrap', /scrap|reject|waste|defect|quality/], ['energy', /energy|power|kwh|electric/], ['rooms', /temp|pressure|room|iso/], ['summary', /summary|attention|priorit|today|urgent|important/]];
+  const DEMO_ANSWER = 'In the live system I would answer this from your ERP, machine and sensor data. In this demo, try one of the suggested questions.';
+  function answerFor(q) {
+    const s = q.toLowerCase();
+    const exact = Object.values(QA).find(([qq]) => qq.toLowerCase() === s);
+    if (exact) return exact[1];
+    const hit = KEYS.find(([, re]) => re.test(s));
+    return hit ? QA[hit[0]][1] : DEMO_ANSWER;
   }
-  function ask(q, a) {
-    if (chatBusy || !q) return;
-    chatBusy = true; setChips(true);
-    const me = document.createElement('div');
-    me.className = 'msg me'; me.textContent = q;
-    const ai = document.createElement('div');
-    ai.className = 'msg ai';
-    ai.innerHTML = '<span class="dots3" role="img" aria-label="AI is typing"><i></i><i></i><i></i></span>';
-    $('#chat').append(me, ai); chatEnd();
-    later(() => {
-      ai.innerHTML = '<span class="sr"></span><span class="typed" aria-hidden="true"></span>';
-      ai.firstChild.textContent = a;
-      typeInto(ai.lastChild, a, 0, () => { chatBusy = false; setChips(false); }, chatEnd);
-    }, 800);
+  function makeChat(o) {
+    const log = $(o.log), input = $(o.input), chips = $$(o.chips + ' .chip');
+    let busy = false, gen = 0;
+    const setChips = (off) => chips.forEach((c) => { c.disabled = off; });
+    const end = () => { log.scrollTop = log.scrollHeight; };
+    function reset() {
+      gen++; busy = false; setChips(false);
+      log.innerHTML = `<div class="msg ai">${o.intro}</div>`;
+      input.value = '';
+    }
+    function ask(q, a) {
+      if (busy || !q) return;
+      busy = true; setChips(true);
+      const mine = gen;
+      const me = document.createElement('div');
+      me.className = 'msg me'; me.textContent = q;
+      const ai = document.createElement('div');
+      ai.className = 'msg ai';
+      ai.innerHTML = '<span class="dots3" role="img" aria-label="AI is typing"><i></i><i></i><i></i></span>';
+      log.append(me, ai); end();
+      later(() => {
+        if (mine !== gen) return;
+        ai.innerHTML = '<span class="sr"></span><span class="typed" aria-hidden="true"></span>';
+        ai.firstChild.textContent = a;
+        typeInto(ai.lastChild, a, 0, () => { busy = false; setChips(false); }, end);
+      }, 800);
+    }
+    chips.forEach((c) => c.addEventListener('click', () => ask(...QA[c.dataset.k])));
+    $(o.form).addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q || busy) return;
+      input.value = '';
+      ask(q, answerFor(q));
+    });
+    return { ask, reset };
   }
-  $$('#chips .chip').forEach((c) => c.addEventListener('click', () => ask(...QA[+c.dataset.q])));
-  $('#askForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const q = $('#askInput').value.trim();
-    if (!q || chatBusy) return;
-    const hit = QA.find(([qq]) => qq.toLowerCase() === q.toLowerCase());
-    $('#askInput').value = '';
-    ask(q, hit ? hit[1] : DEMO_ANSWER);
-  });
+  const prodChat = makeChat({ log: '#chat', chips: '#chips', form: '#askForm', input: '#askInput', intro: 'Hi Mr Tan. Ask me anything about today’s production.' });
+  const aiChat = makeChat({ log: '#chat2', chips: '#chips2', form: '#askForm2', input: '#askInput2', intro: 'Hi Mr Tan. I watch your cleanrooms, machines and job orders. What would you like to know?' });
+  $('#chat2New').addEventListener('click', () => { clearTimeout(typeTimer); aiChat.reset(); $('#askInput2').focus(); });
+  $$('.sq').forEach((b) => b.addEventListener('click', () => {
+    aiChat.ask(...QA[b.dataset.k]);
+    $('#chat2').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }));
 
   let lastW = 0;
   function buildProduction() {
     ['#dotChart', '#bubChart'].forEach((sel) => $(sel).classList.remove('static'));
-    renderDots(); renderDonut(); renderBubbles(); chatReset();
+    renderDots(); renderDonut(); renderBubbles(true); prodChat.reset();
     noteFor(WARN);
     lastW = $('#dotChart').clientWidth;
     countUp($('#pageProduction'));
@@ -1011,7 +1404,17 @@ body{word-spacing:.05em}
   window.addEventListener('resize', () => {
     clearTimeout(rT);
     rT = setTimeout(() => {
-      if (page !== 'production' || $('#dash').hidden) return;
+      if ($('#dash').hidden) return;
+      if (page === 'rooms') {
+        const rw = $('#roomChart').clientWidth;
+        if (Math.abs(rw - rcW) < 4) return;
+        const keepI = rcIdx;
+        $('#roomChart').classList.add('static');
+        renderRoomChart();
+        showRc(keepI < 0 ? NPT - 1 : keepI);
+        return;
+      }
+      if (page !== 'production') return;
       const w = $('#dotChart').clientWidth;
       if (Math.abs(w - lastW) < 4) return;
       lastW = w;
@@ -1024,33 +1427,323 @@ body{word-spacing:.05em}
     }, 150);
   });
 
+  $('#bubReplay').addEventListener('click', () => {
+    const on = $$('#bubChart .bub.on')[0], keep = on ? +on.dataset.i : WARN;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    $$('#pageProduction [data-to]').forEach((el) => fmtNum(el, +el.dataset.to));
+    $('#bubChart').classList.remove('static');
+    renderBubbles(true); noteFor(keep);
+    countUp($('#bubChart'));
+  });
+
+  /* ---------- rooms page ---------- */
+  const T0 = 360, STEP = 10, NPT = 52;   // 06:00 to 14:30, one reading every 10 minutes
+  const hhmm = (i) => { const m = T0 + i * STEP; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const METRICS = {
+    p: { name: 'Particles ≥0.5µm', unit: '/m³', dec: 0, sep: true },
+    t: { name: 'Temperature', unit: '°C', dec: 1, lo: 18, hi: 24, ticks: [18, 20, 22, 24], band: [20, 22], bandTxt: 'Target 20–22 °C' },
+    h: { name: 'Humidity', unit: '%RH', dec: 0, tdec: 1, lo: 30, hi: 60, ticks: [30, 40, 50, 60], band: [40, 55], bandTxt: 'Target 40–55 %RH' },
+    pr: { name: 'Pressure difference', unit: 'Pa', dec: 1, prefix: '+', lo: 0, hi: 20, ticks: [0, 5, 10, 15, 20], band: [10, 20], bandTxt: 'Minimum +10 Pa' }
+  };
+  const fmtM = (k, v, tip) => { const M = METRICS[k]; return (M.prefix || '') + (M.sep ? Math.round(v).toLocaleString('en-US') : v.toFixed(tip && M.tdec != null ? M.tdec : M.dec)); };
+  const SERIES = {};
+  Object.keys(ROOMS).forEach((id, ri) => {
+    const r = ROOMS[id], rnd = seeded(97 + ri * 13);
+    const gen = (base, amp, noise) => Array.from({ length: NPT }, (_, i) => base + amp * Math.sin(i / 5 + ri) + (rnd() - 0.5) * noise);
+    const s = { p: gen(r.p * 0.97, r.p * 0.03, r.p * 0.04), t: gen(r.t, 0.18, 0.16), h: gen(r.h, 0.8, 0.8), pr: gen(r.pr, 0.35, 0.4) };
+    if (id === 'B2') { for (let i = 0; i < 49; i++) s.p[i] = 33800 + 700 * Math.sin(i / 5) + (rnd() - 0.5) * 900; s.p[49] = 34900; s.p[50] = 37600; }
+    if (id === 'B1') { s.h[1] = 43.1; s.h[2] = 41; s.h[3] = 42.2; s.h[4] = 43.5; }
+    ['p', 't', 'h', 'pr'].forEach((k) => { s[k][NPT - 1] = r[k]; });
+    SERIES[id] = s;
+  });
+  // one note per chart at most: [reading number, label, amber "rising" style]
+  const NOTES = { B2: { p: [49, 'Rising since 14:10', true] }, B1: { h: [2, 'Dip to 41% at 06:20', false] } };
+  let metric = 'p', rcGeo = null, rcIdx = -1, rcW = 0;
+
+  function renderRoomCards() {
+    $('#roomCards').innerHTML = Object.keys(ROOMS).map((id, i) => {
+      const r = ROOMS[id], vals = SERIES[id].p.slice(-13);
+      const mn = Math.min(...vals), mx = Math.max(...vals), mid = (mn + mx) / 2, span = Math.max(mx - mn, mid * 0.25);
+      const pts = vals.map((v, k) => [(k / 12) * 200, 32 - ((v - (mid - span / 2)) / span) * 28]);
+      const dl = (x) => `animation-delay:${(x + i * 0.07).toFixed(2)}s`;
+      const path = (p, col, wd, st) => `<path class="draw" pathLength="1" d="${smooth(p)}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" vector-effect="non-scaling-stroke" style="${st}"/>`;
+      const spark = r.watch
+        ? path(pts.slice(0, 11), 'url(#gLine)', 2, dl(0.4)) + path(pts.slice(10), '#b86400', 2.4, dl(1.3) + ';animation-duration:.6s')
+        : path(pts, 'url(#gLine)', 2, dl(0.4));
+      return `<button type="button" class="rcard a-rise" data-room="${id}" aria-pressed="${id === room}" style="${dl(0.12)}">
+        <span class="rtop"><b>Room ${id}</b>${statusPill(r)}</span>
+        <span class="rsub">ISO 7 · 8 filter fan units</span>
+        <span class="rval"><span data-to="${r.p}" data-sep="1" data-delay="${250 + i * 70}">${r.p.toLocaleString('en-US')}</span><small>particles /m³</small></span>
+        <svg class="rspark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true">${spark}</svg>
+        <span class="rmeta"><span>${r.t.toFixed(1)} °C</span><span>${r.h} %RH</span><span>+${r.pr.toFixed(1)} Pa</span></span>
+      </button>`;
+    }).join('');
+    $$('#roomCards .rcard').forEach((b) => b.addEventListener('click', () => setRoom(b.dataset.room)));
+  }
+  function renderRoomChart() {
+    const box = $('#roomChart');
+    box.innerHTML = '';                       // measure the free space before drawing
+    const w = Math.max(280, Math.round(box.clientWidth)), H = Math.max(250, Math.min(440, Math.floor(box.clientHeight) - 14));
+    rcW = box.clientWidth;
+    const L = 46, R = 14, T = 16, B = 28, ih = H - T - B, iw = w - L - R;
+    const M = METRICS[metric], data = SERIES[room][metric];
+    let lo = M.lo, hi = M.hi, ticks = M.ticks;
+    if (metric === 'p') {
+      const top = Math.max(...data), st = top > 30000 ? 10000 : 5000;
+      lo = 0; hi = Math.ceil((top * 1.12) / st) * st; ticks = [];
+      for (let v = 0; v <= hi; v += st) ticks.push(v);
+    }
+    const X = (i) => L + (i / (NPT - 1)) * iw, Y = (v) => T + ih - ((v - lo) / (hi - lo)) * ih;
+    const tl = (v) => (metric === 'p' ? (v ? v / 1000 + 'k' : '0') : (M.prefix && v ? M.prefix : '') + v);
+    let s = `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true" style="display:block;overflow:visible">`;
+    if (M.band) {
+      const y1 = Y(Math.min(M.band[1], hi)), y0 = Y(M.band[0]);
+      s += `<rect x="${L}" y="${y1.toFixed(1)}" width="${iw}" height="${(y0 - y1).toFixed(1)}" fill="#edf3fb"/><text x="${L + iw - 6}" y="${(y1 + 14).toFixed(1)}" text-anchor="end" font-size="11" fill="#5b6b80">${M.bandTxt}</text>`;
+    }
+    ticks.forEach((v) => {
+      const y = Y(v);
+      s += `<line x1="${L}" x2="${L + iw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${v === lo ? '#cfd8e3' : '#e6ebf2'}"/><text x="${L - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#5b6b80">${tl(v)}</text>`;
+    });
+    [0, 12, 24, 36, 48].forEach((i) => { s += `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="${i ? 'middle' : 'start'}" font-size="11" fill="#5b6b80">${hhmm(i)}</text>`; });
+    const seg = (from) => data.slice(from).map((v, k) => `${k ? 'L' : 'M'}${X(from + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+    const line = seg(0);
+    s += `<path class="a-fade" d="${line}L${X(NPT - 1).toFixed(1)} ${T + ih}L${L} ${T + ih}Z" fill="url(#gArea)" style="animation-delay:.6s"/>`;
+    s += `<path class="draw" pathLength="1" d="${line}" fill="none" stroke="url(#gLine)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" style="animation-delay:.15s"/>`;
+    const nt = (NOTES[room] || {})[metric];
+    if (nt) {
+      const [ni, txt, rising] = nt, nx = X(ni), ny = Y(data[ni]);
+      if (rising) {
+        s += `<path class="draw" pathLength="1" d="${seg(ni)}" fill="none" stroke="#b86400" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.35s;animation-duration:.6s"/>`;
+        s += `<line class="a-fade" x1="${nx.toFixed(1)}" x2="${nx.toFixed(1)}" y1="${T}" y2="${T + ih}" stroke="#b86400" stroke-opacity=".55" stroke-dasharray="3 3" style="animation-delay:1.3s"/><text class="a-fade" x="${(nx - 7).toFixed(1)}" y="${T + ih - 10}" text-anchor="end" font-size="11.5" font-weight="600" fill="#8a4a00" style="animation-delay:1.3s">${txt}</text>`;
+      } else {
+        s += `<circle class="a-fade" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="4.5" fill="#fff" stroke="#5b6b80" stroke-width="1.6" style="animation-delay:1.3s"/><text class="a-fade" x="${(nx + 9).toFixed(1)}" y="${(ny + 17).toFixed(1)}" font-size="11.5" font-weight="600" fill="#0f1b2d" style="animation-delay:1.3s">${txt}</text>`;
+      }
+    }
+    s += `<g id="rcCross" visibility="hidden"><line id="rcLine" y1="${T}" y2="${T + ih}" stroke="#9fb0c4" stroke-dasharray="3 3"/><circle id="rcDot" r="5.5" fill="#fff" stroke="#2f5fe0" stroke-width="2.4"/></g></svg>`;
+    box.innerHTML = s + '<div id="rcTip" class="tip" hidden><span></span><b><em></em> <small></small></b></div>';
+    rcGeo = { X, Y, L, iw, w };
+    const av = data.reduce((a, v) => a + v, 0) / NPT;
+    $('#rcStats').innerHTML = [['Lowest', Math.min(...data)], ['Average', av], ['Highest', Math.max(...data)], ['Latest', data[NPT - 1]]].map(([k, v]) => `<div><span>${k}</span><b>${fmtM(metric, v, true)} <small>${M.unit}</small></b></div>`).join('');
+  }
+  function showRc(i) {
+    if (!rcGeo || !$('#rcCross')) return;
+    i = Math.max(0, Math.min(NPT - 1, i)); rcIdx = i;
+    const box = $('#roomChart'), M = METRICS[metric], v = SERIES[room][metric][i], x = rcGeo.X(i), y = rcGeo.Y(v);
+    const oy = box.querySelector('svg').getBoundingClientRect().top - box.getBoundingClientRect().top;
+    $('#rcCross').setAttribute('visibility', 'visible');
+    $('#rcLine').setAttribute('x1', x); $('#rcLine').setAttribute('x2', x);
+    $('#rcDot').setAttribute('cx', x); $('#rcDot').setAttribute('cy', y);
+    const tip = $('#rcTip'), right = x > rcGeo.w * 0.6;
+    tip.querySelector('span').textContent = i === NPT - 1 ? `${hhmm(i)} · latest reading` : hhmm(i);
+    tip.querySelector('em').textContent = fmtM(metric, v, true);
+    tip.querySelector('small').textContent = M.unit;
+    tip.style.left = (right ? x - 14 : x + 14) + 'px';
+    tip.style.top = Math.max(34, y + oy) + 'px';
+    tip.style.transform = right ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
+    tip.hidden = false;
+    $('#rcLive').textContent = `${hhmm(i)}: ${fmtM(metric, v, true)} ${M.unit}`;
+  }
+  {
+    const box = $('#roomChart');
+    const at = (e) => { if (!rcGeo) return; const sv = box.querySelector('svg'); if (sv) showRc(Math.round(((e.clientX - sv.getBoundingClientRect().left - rcGeo.L) / rcGeo.iw) * (NPT - 1))); };
+    box.addEventListener('pointermove', at);
+    box.addEventListener('pointerdown', at);
+    box.addEventListener('mouseleave', () => showRc(NPT - 1));
+    box.addEventListener('focus', () => showRc(rcIdx < 0 ? NPT - 1 : rcIdx));
+    box.addEventListener('keydown', (e) => {
+      let i = rcIdx < 0 ? NPT - 1 : rcIdx;
+      if (e.key === 'ArrowLeft') i--; else if (e.key === 'ArrowRight') i++; else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = NPT - 1; else return;
+      e.preventDefault(); showRc(i);
+    });
+  }
+  function renderNow() {
+    const r = ROOMS[room];
+    $('#rnTitle').textContent = `Room ${room} now`;
+    $('#rnStatus').innerHTML = statusPill(r);
+    const rows = [
+      ['p', 0, 352000, null, `${Math.round((r.p / 352000) * 100)}% of the ISO 7 limit of 352,000`],
+      ['t', 18, 24, [20, 22], 'Target 20–22 °C · in range'],
+      ['h', 30, 60, [40, 55], 'Target 40–55 %RH · in range'],
+      ['pr', 0, 20, [10, 20], 'Minimum +10 Pa · in range']
+    ];
+    $('#meters').innerHTML = rows.map(([k, lo, hi, band, sub], i) => {
+      const pc = (v) => ((v - lo) / (hi - lo)) * 100, M = METRICS[k], dl = `animation-delay:${(0.3 + i * 0.1).toFixed(2)}s`;
+      const track = band
+        ? `<i class="band" style="left:${pc(band[0]).toFixed(1)}%;width:${(pc(band[1]) - pc(band[0])).toFixed(1)}%"></i>`
+        : `<i class="fill" style="width:${pc(r[k]).toFixed(1)}%;${dl}"></i>`;
+      return `<div class="meter"><p><span>${M.name}</span><b>${fmtM(k, r[k])} <small>${M.unit}</small></b></p><div class="mtrack">${track}<i class="mk" style="left:${pc(r[k]).toFixed(1)}%;${dl}"></i></div><small>${sub}</small></div>`;
+    }).join('');
+    const rnd = seeded(room.charCodeAt(0) * 3 + room.charCodeAt(1) * 11);
+    $('#ffuTiles').innerHTML = Array.from({ length: 8 }, (_, i) => {
+      const low = r.watch && i === 6, v = low ? 0.31 : 0.43 + rnd() * 0.04;
+      return `<span class="ffu${low ? ' warn' : ''}" style="animation-delay:${(0.4 + i * 0.05).toFixed(2)}s"><b>FFU-0${i + 1}</b><small>${v.toFixed(2)} m/s</small>${low ? `<em>${IC.warn(11)}Check</em>` : ''}</span>`;
+    }).join('');
+    $('#rnShowLab').textContent = `Show Room ${room} on floor plan`;
+  }
+  function renderRoomDetail(full) {
+    $$('#roomCards .rcard').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.room === room)));
+    const M = METRICS[metric];
+    $('#rdTitle').textContent = `Room ${room} · ${M.name}`;
+    $('#rdSub').textContent = `Today 06:00–14:30 · every 10 minutes · ${metric === 'p' ? 'ISO 7 limit 352,000 /m³' : M.bandTxt}`;
+    $$('.metBtn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === metric)));
+    $('#roomChart').setAttribute('aria-label', `Line chart: Room ${room}, ${M.name.toLowerCase()} today. Use the left and right arrow keys to read each value.`);
+    $('#roomChart').classList.remove('static');
+    rcIdx = -1;
+    if (full) renderNow();
+    renderRoomChart();
+    later(() => { if (rcIdx < 0 && page === 'rooms') showRc(NPT - 1); }, 1500);
+  }
+  function buildRooms() {
+    renderRoomCards();
+    renderRoomDetail(true);
+    countUp($('#pageRooms'));
+  }
+  $$('.metBtn').forEach((b) => b.addEventListener('click', () => { metric = b.dataset.m; renderRoomDetail(false); }));
+  $('#rnShow').addEventListener('click', () => goTo('ov:' + room));
+
+  /* ---------- alerts page ---------- */
+  const ALERTS = [
+    { id: 'a1', sev: 'high', title: 'Particle count rising in Room B2', where: 'Room B2 · particle sensor', time: '14:12', text: '41,200 per m³, up 18% since 14:10. Airflow at filter FFU-07 is low (0.31 m/s).', st: 'open', go: 'ffu' },
+    { id: 'a2', sev: 'med', title: 'Press Brake 2 vibration high', where: 'Production · bending', time: '10:42', text: 'Vibration above normal since 10:40. Utilisation is down to 48% today.', st: 'open', go: 'pb2' },
+    { id: 'a3', sev: 'low', title: 'JO-1043 behind plan', where: 'Production · Pass Box', time: '09:30', text: '40% done against a plan of 55%. Bending is the bottleneck.', st: 'ack', go: 'jo' },
+    { id: 'a4', sev: 'low', title: 'Door A1 held open for 3 minutes', where: 'Room A1 · door sensor', time: '08:15', text: 'Pressure dipped to +9.6 Pa and recovered 2 minutes after the door closed.', st: 'done', go: 'ov:A1' },
+    { id: 'a5', sev: 'med', title: 'Humidity dip in Room B1', where: 'Room B1 · humidity sensor', time: '06:20', text: 'Humidity fell to 41% RH and recovered by 06:45.', st: 'done', go: 'room:B1:h' }
+  ];
+  const SEV = { high: ['High', IC.warn(20)], med: ['Medium', IC.excl(20)], low: ['Low', IC.info(20)] };
+  const ST = { open: 'Open', ack: 'Acknowledged', done: 'Resolved' };
+  const ST_IC = { open: '<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>', ack: IC.eye(13), done: IC.check(12) };
+  let aFilter = 'all';
+  const openCount = () => ALERTS.filter((a) => a.st === 'open').length;
+  function updateBadges() {
+    const n = openCount(), c = $('#navCount');
+    c.textContent = n; c.hidden = !n; c.setAttribute('aria-label', `${n} open`);
+    $$('.openAlerts').forEach((b) => {
+      b.setAttribute('aria-label', n ? `Alerts, ${n} open` : 'Alerts');
+      const d = b.querySelector('.bdot'); if (d) d.hidden = !n;
+    });
+  }
+  function renderAlerts(anim) {
+    const list = ALERTS.filter((a) => aFilter === 'all' || a.st === aFilter), btn = (act, id, label) => `<button type="button" class="ghost sm" style="padding:0 14px" data-act="${act}" data-id="${id}">${label}</button>`;
+    $('#alertList').innerHTML = list.length ? list.map((a, i) => `<article class="acard s-${a.sev}${anim ? ' a-rise' : ''}" id="al-${a.id}" style="animation-delay:${(0.12 + i * 0.06).toFixed(2)}s">
+        <span class="sev">${SEV[a.sev][1]}</span>
+        <div class="abody">
+          <div class="atop"><h3>${a.title}</h3><span class="stp ${a.st}">${ST_IC[a.st]}${ST[a.st]}</span></div>
+          <p class="ameta"><b>${SEV[a.sev][0]}</b> · ${a.where} · ${a.time}</p>
+          <p class="atext">${a.text}${a.st === 'ack' ? ' <em>Acknowledged by Mr Tan.</em>' : ''}${a.st === 'done' ? ' <em>Closed.</em>' : ''}</p>
+          <div class="aacts">${btn('view', a.id, 'View')}${a.st === 'open' ? btn('ack', a.id, 'Acknowledge') : ''}${a.st !== 'done' ? btn('done', a.id, 'Resolve') : ''}</div>
+        </div>
+      </article>`).join('') : `<p class="empty">No ${ST[aFilter].toLowerCase()} alerts right now.</p>`;
+    $$('.afBtn').forEach((b) => {
+      const f = b.dataset.f;
+      b.setAttribute('aria-pressed', String(f === aFilter));
+      b.querySelector('em').textContent = f === 'all' ? ALERTS.length : ALERTS.filter((a) => a.st === f).length;
+    });
+    const n = openCount(), cnt = (sev) => ALERTS.filter((a) => a.sev === sev && a.st === 'open').length;
+    $('#alGreet').textContent = `Today · ${ALERTS.length} alerts · ${n} open · newest first`;
+    $('#asOpen').textContent = n;
+    $('#asFacts').innerHTML = [['High, open', cnt('high')], ['Medium, open', cnt('med')], ['Low, open', cnt('low')], ['Acknowledged', ALERTS.filter((a) => a.st === 'ack').length], ['Resolved today', ALERTS.filter((a) => a.st === 'done').length], ['Average time to acknowledge', '6 min']].map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
+    updateBadges();
+  }
+  $('#alertList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const a = ALERTS.find((x) => x.id === b.dataset.id), act = b.dataset.act;
+    if (act === 'view') { goTo(a.go); return; }
+    a.st = act;
+    renderAlerts(false);
+    toast(act === 'ack' ? 'Alert acknowledged. Your team can see you are on it.' : 'Alert resolved and closed.');
+    const next = $(`#al-${a.id} button`) || $(`.afBtn[data-f="${aFilter}"]`);
+    if (next) next.focus();
+  });
+  $$('.afBtn').forEach((b) => b.addEventListener('click', () => { aFilter = b.dataset.f; renderAlerts(true); }));
+  $$('.tgl').forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', String(on));
+    toast(`${b.dataset.t} turned ${on ? 'on' : 'off'}.`);
+  }));
+
+  /* ---------- search ---------- */
+  const ck = $('#cmdk'), ckIn = $('#ckInput'), ckList = $('#ckList');
+  let ckItems = [], ckAct = 0;
+  const ckIndex = () => [
+    ...[['Overview', 'overview'], ['Rooms', 'rooms'], ['Production', 'production'], ['Alerts', 'alerts'], ['AI Assistant', 'assistant']].map(([t, go]) => ({ t, k: 'Page', go })),
+    ...Object.keys(ROOMS).map((id) => ({ t: `Room ${id}`, k: 'Room', go: `room:${id}:p`, sub: `${ROOMS[id].p.toLocaleString('en-US')} particles /m³ · ${ROOMS[id].watch ? 'Watch' : 'In spec'}`, kw: 'cleanroom iso 7' })),
+    { t: 'FFU-07', k: 'Filter fan unit', go: 'ffu', sub: 'Room B2 · airflow low, needs a check', kw: 'filter fan' },
+    { t: 'JO-1042 · Wall Panels', k: 'Job order', go: 'production', sub: '72% done', kw: 'job' },
+    { t: 'JO-1043 · Pass Box', k: 'Job order', go: 'jo', sub: '40% done · behind plan', kw: 'job late' },
+    ...MACH.map(([n, v, note], i) => ({ t: n, k: 'Machine', go: `mach:${i}`, sub: `${v}% utilisation today · ${note}` })),
+    ...ALERTS.map((a) => ({ t: a.title, k: 'Alert', go: `alert:${a.id}`, sub: `${a.time} · ${ST[a.st]}` }))
+  ];
+  function ckRender() {
+    const raw = ckIn.value.trim(), words = raw.toLowerCase().split(/\s+/).filter(Boolean), all = ckIndex();
+    let items = words.length
+      ? all.filter((x) => { const hay = `${x.t} ${x.k} ${x.sub || ''} ${x.kw || ''}`.toLowerCase(); return words.every((wd) => hay.includes(wd)); })
+      : all.filter((x) => x.k === 'Page' || ['room:B2:p', 'jo', 'ffu'].includes(x.go));
+    items = items.slice(0, 8);
+    if (raw) items.push({ t: `Ask AI: “${raw}”`, k: 'AI Assistant', go: 'ask:' + raw });
+    ckItems = items; ckAct = 0;
+    ckList.innerHTML = items.map((x, i) => `<li role="option" id="ck${i}" data-i="${i}" aria-selected="${i === 0}"><span class="ckt">${esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="ckk">${esc(x.k)}</span></li>`).join('');
+    ckIn.setAttribute('aria-activedescendant', items.length ? 'ck0' : '');
+  }
+  function ckMove(to) {
+    if (!ckItems.length) return;
+    ckAct = (to + ckItems.length) % ckItems.length;
+    $$('#ckList li').forEach((li, i) => li.setAttribute('aria-selected', String(i === ckAct)));
+    ckIn.setAttribute('aria-activedescendant', 'ck' + ckAct);
+    $('#ck' + ckAct).scrollIntoView({ block: 'nearest' });
+  }
+  function ckRun(i) {
+    const x = ckItems[i];
+    if (!x) return;
+    ck.close(); goTo(x.go);
+    const h = $(PAGES[page] + ' h1');
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  function openCk() {
+    if ($('#dash').hidden || ck.open) return;
+    ckIn.value = ''; ckRender(); ck.showModal(); ckIn.focus();
+  }
+  ckIn.addEventListener('input', ckRender);
+  ckIn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); ckMove(ckAct + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); ckMove(ckAct - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); ckRun(ckAct); }
+  });
+  ckList.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) ckRun(+li.dataset.i); });
+  ckList.addEventListener('mousemove', (e) => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== ckAct) ckMove(+li.dataset.i); });
+  ck.addEventListener('click', (e) => { if (e.target === ck) ck.close(); });
+
   /* ---------- pages ---------- */
+  const PAGES = { overview: '#pageOverview', rooms: '#pageRooms', production: '#pageProduction', alerts: '#pageAlerts', assistant: '#pageAssistant' };
   let page = 'overview', toastT = null;
   function stopAll() {
     if (raf) cancelAnimationFrame(raf);
+    cancelAnimationFrame(bubRaf);
     clearTimeout(typeTimer);
     prodTimers.forEach(clearTimeout); prodTimers = [];
   }
   function showPage(name) {
+    if (!PAGES[name]) name = 'overview';
     page = name;
     stopAll();
     $$('.tab').forEach((x) => { if (x.dataset.page === name) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-    $('#pageOverview').hidden = name !== 'overview';
-    $('#pageProduction').hidden = name !== 'production';
+    Object.keys(PAGES).forEach((k) => { $(PAGES[k]).hidden = k !== name; });
     window.scrollTo(0, 0);
-    if (name === 'overview') { countUp($('#pageOverview')); typeAI(); }
-    else buildProduction();
+    const cur = $('.tab[aria-current="page"]'), nav = cur.parentElement;
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2;
+    if (name === 'overview') { renderInsight(room, 0.9); countUp($('#pageOverview')); typeAI(); }
+    else if (name === 'rooms') buildRooms();
+    else if (name === 'production') buildProduction();
+    else if (name === 'alerts') renderAlerts(true);
+    else aiChat.reset();
   }
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg; t.hidden = false;
     t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
-    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2800);
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200);
   }
-  $$('.tab').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.page) showPage(b.dataset.page);
-    else toast(`${b.textContent.replace(/\d+\s*$/, '').trim()} is not in this demo yet. Try Overview or Production.`);
-  }));
+  $$('.tab').forEach((b) => b.addEventListener('click', () => showPage(b.dataset.page)));
 
   /* ---------- sign in / out ---------- */
   let timer = null;
@@ -1082,38 +1775,81 @@ body{word-spacing:.05em}
     this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   });
 
-  /* ---------- rooms, assistant ---------- */
+  /* ---------- room selection ---------- */
   function selectRoom(id) {
     $$('.roomBtn').forEach((x) => x.setAttribute('aria-pressed', x.dataset.room === id ? 'true' : 'false'));
     $$('#dashPlan [data-room]').forEach((g) => g.classList.toggle('sel', g.getAttribute('data-room') === id));
   }
-  $$('.roomBtn').forEach((b) => b.addEventListener('click', () => selectRoom(b.dataset.room)));
+  // one selected room for the whole app: Overview readings, AI insight, floor plan and Rooms page
+  function setRoom(id) {
+    if (!ROOMS[id]) return;
+    room = id;
+    selectRoom(id);
+    const live = !$('#dash').hidden, onOv = live && page === 'overview';
+    setKpis(id, onOv);
+    renderInsight(id, onOv ? 0.1 : 0.9);
+    if (onOv) typeAI(250);
+    $('#ovGreet').textContent = `Good afternoon, Mr Tan. All 4 rooms are within ISO 7 today · showing Room ${id}.`;
+    if (live && page === 'rooms') renderRoomDetail(true);
+  }
+  $$('.roomBtn').forEach((b) => b.addEventListener('click', () => setRoom(b.dataset.room)));
   $('#showFfu').addEventListener('click', () => {
-    selectRoom('B2');
+    selectRoom(room);
     const plan = $('#dashPlan');
     plan.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    const f = plan.querySelector('#ffu07 .ping');
-    if (f) { f.style.animation = 'none'; void f.getBoundingClientRect(); f.style.animation = ''; }
+    if (ROOMS[room].watch) { const f = plan.querySelector('#ffu07 .ping'); if (f) replay(f); }
+    else $$(`#dashPlan .room[data-room="${room}"]`).forEach((g) => { g.classList.remove('flash'); void g.getBoundingClientRect(); g.classList.add('flash'); });
   });
+
+  /* ---------- go to a place in the app (used by search, alerts, the summary and links) ---------- */
+  function goTo(go) {
+    const smoothTo = (sel) => $(sel).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (PAGES[go]) { showPage(go); return; }
+    const [kind, a, b] = go.split(':');
+    if (go === 'ffu') { setRoom('B2'); showPage('overview'); later(() => $('#showFfu').click(), 500); }
+    else if (go === 'jo') { showPage('production'); later(() => { smoothTo('#chat'); prodChat.ask(...QA.jo); }, 900); }
+    else if (go === 'pb2' || kind === 'mach') { const i = go === 'pb2' ? WARN : +a; showPage('production'); later(() => { smoothTo('#bubChart'); noteFor(i); }, 900); }
+    else if (kind === 'ov') { setRoom(a); showPage('overview'); later(() => $('#showFfu').click(), 500); }
+    else if (kind === 'room') { metric = METRICS[b] ? b : 'p'; setRoom(a); showPage('rooms'); }
+    else if (kind === 'alert') {
+      aFilter = 'all'; showPage('alerts');
+      later(() => { const c = $('#al-' + a); if (c) { c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); c.classList.add('flash'); } }, 500);
+    }
+    else if (kind === 'ask') { const q = go.slice(4); showPage('assistant'); later(() => aiChat.ask(q, answerFor(q)), 500); }
+  }
 
   /* ---------- daily AI summary ---------- */
   const dlg = $('#summary');
   $('#promoBtn').addEventListener('click', () => dlg.showModal());
   $('#sumClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  $$('#summary [data-go]').forEach((b) => b.addEventListener('click', () => {
-    dlg.close();
-    const go = b.dataset.go;
-    if (go === 'ffu') { showPage('overview'); setTimeout(() => $('#showFfu').click(), 500); }
-    else {
-      showPage('production');
-      if (go === 'jo') later(() => { $('#chat').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); ask(...QA[0]); }, 900);
-      else later(() => { $('#bubChart').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); noteFor(WARN); }, 900);
-    }
-  }));
 
-  if (location.hash === '#dashboard') showDash();
-  else if (location.hash === '#production') showDash('production');
+  /* ---------- buttons and links that open something ---------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.openSearch, .openAlerts, [data-go]');
+    if (!t) return;
+    if (t.classList.contains('openSearch')) openCk();
+    else if (t.classList.contains('openAlerts')) showPage('alerts');
+    else { if (dlg.open) dlg.close(); goTo(t.dataset.go); }
+  });
+  $$('a.brand').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!$('#dash').hidden) showPage('overview'); }));
+  $('#forgotLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    toast('In the live system we email you a reset link. For this demo, just press Sign in.');
+  });
+  document.addEventListener('keydown', (e) => {
+    if ($('#dash').hidden || ck.open || dlg.open) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCk(); }
+    else if (e.key === '/' && !typing) { e.preventDefault(); openCk(); }
+  });
+
+  setKpis(room, false);
+  renderInsight(room, 0.9);
+  updateBadges();
+  const start = location.hash.slice(1);
+  if (start === 'dashboard') showDash();
+  else if (PAGES[start]) showDash(start);
 }
 </script>
 </body>
