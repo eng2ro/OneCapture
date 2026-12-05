@@ -422,60 +422,21 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
 .chat.big{flex:1 1 0;max-height:none}
 @media(max-width:860px){.nav button{flex:0 0 auto}}
 @media(max-width:600px){.rstats{grid-template-columns:repeat(2,1fr)}}
-/* ===== 3D floor with real perspective: built from HTML boxes, moved by a camera ===== */
+/* ===== 3D floor: one canvas drawn with a real camera (steady on phones), names and buttons on top ===== */
 .drawing.iso{height:clamp(300px,80vw,390px)}
 .drawing.iso #dashPlan{inset:0!important}
-.w3{position:absolute;inset:0;overflow:hidden;border-radius:16px;background:linear-gradient(#c9dff5 0%,#e6f0fa 48%,#f4f8fc 100%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.w3{position:absolute;inset:0;overflow:hidden;border-radius:16px;background:#dfe7f0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.w3.pick{cursor:pointer}
 .w3.drag{cursor:grabbing}
-.w3 .wd,.w3 .wd div{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;box-sizing:border-box}
-.w3 .wd{left:50%;top:50%}
-.w3 .wd div{pointer-events:none}
-.w3 .wd .wl{transform-origin:0 100%;transition:transform .8s ease}
-.w3 .gnd{background:radial-gradient(closest-side,#cfd9e5 0,#d6dfea 55%,rgba(214,223,234,0) 100%)}
-.w3 .shade{background:rgba(15,27,45,.2);filter:blur(26px)}
-.w3 .path{background:linear-gradient(90deg,rgba(240,244,249,0),#eef3f8 35%)}
-.w3 .fl{background-color:#f6f9fc;background-image:linear-gradient(rgba(15,27,45,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(15,27,45,.07) 2px,transparent 2px);background-size:100px 100px}
-.w3 .cor{background-color:#e2eaf2}
-.w3 .ante{background-color:#ecf1f6}
-.w3 .wd .room{pointer-events:auto;cursor:pointer;transition:background-color .3s}
-.w3 .room:hover{background-color:#e8f4f7}
-.w3 .room.sel{background-color:#c9ecf2}
-.w3 .room.flash{animation:w3flash .55s ease 3}
-@keyframes w3flash{50%{background-color:#86cfdc}}
-.w3 .wo{background:repeating-linear-gradient(90deg,rgba(15,27,45,.11) 0 2px,rgba(15,27,45,0) 2px 100px),linear-gradient(#fdfeff,#e3eaf2);border-top:5px solid #1c2c44}
-.w3 .wi{background:linear-gradient(to top,#edf2f7 0,#edf2f7 30px,rgba(237,242,247,0) 30px),repeating-linear-gradient(90deg,rgba(15,27,45,.3) 0 3px,rgba(15,27,45,0) 3px 100px),linear-gradient(to top,rgba(150,205,228,.2),rgba(196,230,244,.34));border-top:4px solid #1c2c44}
-.w3 .lint{background:#e7edf4;transition:opacity .5s}
-.w3 .leaf{background:linear-gradient(rgba(176,220,238,.36),rgba(150,205,228,.24));border:3px solid #55667c;transition:transform 1.25s cubic-bezier(.3,.1,.2,1)}
-.w3 .leaf.open{--o:1}
-.w3 .leaf i{position:absolute;right:7px;top:50%;width:4px;height:26px;margin-top:-13px;border-radius:2px;background:#1c2c44}
-.w3 .sign{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c1726;color:#fff;border:0;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:12px;font:800 27px 'Plus Jakarta Sans','Segoe UI',sans-serif;white-space:nowrap}
-.w3.cut .wi,.w3.cut .leaf{--s:.6}
-.w3 .front{border-top-width:9px}
-.w3.cut .front{--s:.27}
-.w3.cut .lint,.w3.cut .lamp{opacity:0}
-.w3 .ceil{background-color:#eef2f6;background-image:linear-gradient(rgba(15,27,45,.1) 2px,transparent 2px),linear-gradient(90deg,rgba(15,27,45,.1) 2px,transparent 2px);background-size:50px 50px;transition:opacity .9s}
-.w3.cut .ceil{opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
-.w3 .lamp{background:#fff;box-shadow:0 0 26px 8px rgba(255,255,255,.95);transition:opacity .5s}
-.w3 .fan{border:3px solid #24364d;background:linear-gradient(45deg,rgba(36,54,77,0) 47%,rgba(36,54,77,.55) 47%,rgba(36,54,77,.55) 53%,rgba(36,54,77,0) 53%),linear-gradient(-45deg,rgba(36,54,77,0) 47%,rgba(36,54,77,.55) 47%,rgba(36,54,77,.55) 53%,rgba(36,54,77,0) 53%),#fff}
-.w3 .fan.warn{border-color:#b86400;background:linear-gradient(45deg,rgba(184,100,0,0) 47%,rgba(184,100,0,.7) 47%,rgba(184,100,0,.7) 53%,rgba(184,100,0,0) 53%),linear-gradient(-45deg,rgba(184,100,0,0) 47%,rgba(184,100,0,.7) 47%,rgba(184,100,0,.7) 53%,rgba(184,100,0,0) 53%),#fbe3c6}
-.w3 .fan .ping{position:absolute;inset:-26px;border:5px solid #d97a12;border-radius:50%}
-.w3 .flow{visibility:hidden}
-.w3 .flow.sel{visibility:visible}
-.w3 .airl{opacity:.8;background:repeating-linear-gradient(to bottom,rgba(10,127,147,.8) 0 10px,rgba(10,127,147,0) 10px 22px);background-size:100% 22px;animation:airfall 1s linear infinite}
-.w3 .airl.warn{background-image:repeating-linear-gradient(to bottom,rgba(200,110,0,.9) 0 10px,rgba(200,110,0,0) 10px 22px)}
-@keyframes airfall{to{background-position:0 22px}}
-.w3 .sens{background:linear-gradient(#24364d,#24364d) 50% 100%/3px 100% no-repeat}
-.w3 .sens::before{content:"";position:absolute;left:50%;top:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:4px solid #24364d;box-shadow:inset 0 0 0 4px #0a7f93}
-.w3 .bx{background:linear-gradient(#c9d4e0,#b3c0cf)}
-.w3 .bx.top{background:linear-gradient(135deg,#f4f7fb,#d9e2ec)}
+.w3 canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .w3 .labs{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .6s}
 .w3:not(.seen) .labs{opacity:0}
 .w3 .pin{position:absolute;left:0;top:0;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:#5b6b80;font-size:11.5px;font-weight:500;box-shadow:0 2px 8px rgba(15,27,45,.16)}
 .w3 .pin b{font-size:13.5px;font-weight:800;color:#0f1b2d;margin-right:4px}
+.w3 .pin.sel{box-shadow:0 0 0 2px #0a7f93,0 2px 8px rgba(15,27,45,.16)}
 .w3 .pin.sm{background:none;box-shadow:none;padding:0;font-size:11px;color:#4a5a70;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
 .w3 .pin.tag{background:#0f1b2d;color:#fff;font-weight:700}
 .w3 .pin.tag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:9px;margin-left:-1px;background:#0f1b2d}
-.w3 .man{background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100' preserveAspectRatio='none'%3E%3Cellipse cx='20' cy='97' rx='15' ry='3' fill='%230f1b2d' opacity='.16'/%3E%3Cpath d='M12 96V58h7v38zM21 96V58h7v38z' fill='%23dfe8f1'/%3E%3Cpath d='M9 30c0-7 4-10 11-10s11 3 11 10v32H9z' fill='%23f3f7fb'/%3E%3Cpath d='M4 34c0-6 3-9 6-9v30H4zM30 25c3 0 6 3 6 9v21h-6z' fill='%23e6edf5'/%3E%3Ccircle cx='20' cy='11' r='9.5' fill='%23f3f7fb'/%3E%3Crect x='13.5' y='7.5' width='13' height='6' rx='3' fill='%2355667c'/%3E%3Cpath d='M9 30c0-7 4-10 11-10s11 3 11 10v32H9zM12 96V62M28 96V62M20 96V64' fill='none' stroke='%239fb0c4' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='11' r='9.5' fill='none' stroke='%239fb0c4' stroke-width='1.2'/%3E%3C/svg%3E")}
 .w3 .lbx{position:absolute;left:0;right:0;height:9%;background:#0c1726;z-index:3;transition:transform .7s ease;pointer-events:none}
 .w3 .lbx.t{top:0;transform:translateY(-101%)}
 .w3 .lbx.b{bottom:0;transform:translateY(101%)}
@@ -993,92 +954,282 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
   }
   $('#loginPlan').innerHTML = planSVG(true);
 
-  /* ---------- 3D floor: real perspective, built from HTML boxes and moved by a camera ---------- */
+  /* ---------- 3D floor: drawn on one canvas with a real camera, so it is steady and looks the same on every phone ---------- */
   const w3 = (() => {
-    const U = 4, HW = 30, RAD = Math.PI / 180;                 // 4 px per plan unit; walls are 30 units (3 m) high
-    const RM = [{ id: 'A1', x: 110, z: 12 }, { id: 'A2', x: 285, z: 12 }, { id: 'B1', x: 110, z: 174 }, { id: 'B2', x: 285, z: 174 }], RW = 175, RD = 124;
-    let stage = null, world = null, mode = 'orbit', rafId = null, swallow = false;
-    const px = (v) => (v * U).toFixed(1) + 'px';
-    const el = (cls, style, html = '', attrs = '') => `<div class="${cls}"${attrs} style="${style}">${html}</div>`;
-    const flat = (cls, x, z, w, d, y = 0, html = '', attrs = '') => el(cls, `width:${px(w)};height:${px(d)};transform:translate3d(${px(x)},${px(-y)},${px(z)}) rotateX(90deg)`, html, attrs);
-    const wall = (cls, x1, z1, x2, z2, h = HW, y0 = 0, html = '', extra = '', attrs = '') => {
-      const L = Math.hypot(x2 - x1, z2 - z1), a = (-Math.atan2(z2 - z1, x2 - x1) / RAD).toFixed(1);
-      return el('wl ' + cls, `width:${px(L)};height:${px(h)};transform:translate3d(${px(x1)},${px(-y0 - h)},${px(z1)}) rotateY(${a}deg)${extra} scaleY(var(--s,1))`, html, attrs);
-    };
-    const box = (x, z, w, d, h) => flat('bx top', x, z, w, d, h) + wall('bx', x, z + d, x + w, z + d, h) + wall('bx', x + w, z, x + w, z + d, h) + wall('bx', x, z, x + w, z, h) + wall('bx', x, z, x, z + d, h);
-    const stand = (cls, x, y, z, w, h) => el('bb ' + cls, `width:${px(w)};height:${px(h)};transform:translate3d(${px(x)},${px(-y)},${px(z)}) rotateY(var(--bh))`);
-    const LABS = [];                                            // names are drawn flat on top, so walls never hide them
-    const label = (cls, x, y, z, html) => { LABS.push({ cls, x, y, z, html }); return ''; };
-    const leaf = (name, hx, hz, dx, dz, len, ang) => wall('leaf', hx, hz, hx + dx * len, hz + dz * len, 24, 0, '<i></i>', ` rotateY(calc(var(--o,0)*${ang}deg))`, ` data-door="${name}"`);
-    const LOGO = '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><rect x="8" y="8" width="7" height="7" rx="1.5" fill="#0b7a8c"/><rect x="17" y="8" width="7" height="7" rx="1.5" fill="#0b2e36" opacity=".35"/><rect x="8" y="17" width="7" height="7" rx="1.5" fill="#0b2e36" opacity=".35"/><rect x="17" y="17" width="7" height="7" rx="1.5" fill="#0b7a8c"/></svg>';
-    function build() {
-      LABS.length = 0;
-      let s = flat('gnd', -420, -330, 1300, 970, -1.2) + flat('shade', 14, -4, 462, 318, -0.9) + flat('path', -420, 140, 450, 30, -0.6);
-      s += flat('fl cor', 30, 136, 430, 38) + flat('fl ante', 30, 12, 80, 124) + flat('fl ante', 30, 174, 80, 124);
-      RM.forEach((r) => { s += flat('fl room', r.x, r.z, RW, RD, 0, '', ` data-room="${r.id}"`); });
-      // outside walls: north and west stay tall; east and south are cut low in the top view so you can see in
-      s += wall('wo', 30, 12, 460, 12) + wall('wo', 30, 12, 30, 140) + wall('wo', 30, 170, 30, 298) + wall('wo front', 460, 12, 460, 298) + wall('wo front', 30, 298, 460, 298);
-      s += wall('wo', 30, 140, 30, 170, 6, 24) + wall('sign', 29, 117, 29, 193, 13, HW, LOGO + 'Icent Cleanroom');
-      // inside walls with glass, then the doors: [hinge x, z, direction, leaf length, opening angle]
-      [[110, 12, 110, 136], [285, 12, 285, 136], [110, 174, 110, 298], [285, 174, 285, 298]].forEach((w) => { s += wall('wi', ...w); });
-      [[30, 56], [82, 230], [256, 405], [431, 460]].forEach(([a, b]) => { s += wall('wi', a, 136, b, 136) + wall('wi', a, 174, b, 174); });
-      s += leaf('entry', 30, 140, 0, 1, 15, 100) + leaf('entry', 30, 170, 0, -1, 15, -100);
-      [[56, 'gown'], [230, 'A1'], [405, 'A2']].forEach(([x, n]) => { s += leaf(n, x, 136, 1, 0, 13, 100) + leaf(n, x + 26, 136, -1, 0, 13, -100) + wall('wi lint', x, 136, x + 26, 136, 6, 24); });
-      [[56, 'lock'], [230, 'B1'], [405, 'B2']].forEach(([x, n]) => { s += leaf(n, x, 174, 1, 0, 13, -100) + leaf(n, x + 26, 174, -1, 0, 13, 100) + wall('wi lint', x, 174, x + 26, 174, 6, 24); });
-      // ceiling and corridor lights (only seen while walking inside)
-      s += flat('ceil', 30, 12, 430, 286, HW);
-      [70, 150, 230, 310, 390].forEach((x) => { s += flat('lamp', x, 148, 34, 14, HW - 1); });
-      RM.forEach((r) => {
-        let n = 0, air = '';
-        (r.z < 100 ? [58, 86] : [66, 96]).forEach((dz) => [46, 82, 118, 154].forEach((dx) => {
-          n++;
-          const warn = r.id === 'B2' && n === 3, x = r.x + dx, z = r.z + dz;
-          s += flat('fan' + (warn ? ' warn' : ''), x - 7, z - 7, 14, 14, HW - 1.5, warn ? '<b class="ping"></b>' : '', warn ? ' id="ffu07"' : '');
-          air += stand('airl' + (warn ? ' warn' : ''), x, 27, z, 1, 25);
-        }));
-        s += `<div class="flow" data-room="${r.id}">${air}</div>`;
-        s += stand('sens', r.x + 19, 16, r.z + RD - 22, 6, 16) + box(r.x + 22, r.z + 24, 66, 15, 9) + box(r.x + 100, r.z + 84, 56, 15, 9);
-        s += label('', r.x + RW - 30, 3, r.z + RD - 12, `<b>${r.id}</b>ISO 7`);
-      });
-      [['Gowning', 70, 74], ['Airlock', 70, 236], ['Corridor', 340, 155], ['Entry', 6, 155]].forEach(([t, x, z]) => { s += label('sm', x, 3, z, t); });
-      s += label('tag', 398, HW + 5, 236, 'FFU-07') + box(36, 16, 60, 9, 20);
-      // people in cleanroom suits, about 1.7 m tall
-      [[176, 62], [352, 108], [196, 268], [330, 220], [66, 100]].forEach(([x, z]) => { s += stand('man', x, 17, z, 7, 17); });
-      return s;
-    }
-    // ----- camera -----
+    const RAD = Math.PI / 180, HW = 30, NEAR = 1.2, RW = 175, RD = 124;       // 10 plan units = 1 m; walls are 3 m high
+    const RM = [{ id: 'A1', x: 110, z: 12 }, { id: 'A2', x: 285, z: 12 }, { id: 'B1', x: 110, z: 174 }, { id: 'B2', x: 285, z: 174 }];
     const BOX = [30, 12, 460, 298, HW], HOME_H = 315, HOME_P = 38, HOME_F = 30;
-    let frame = BOX, labEls = [], SW = 1, SH = 1;
-    const lens = (f) => SH / (2 * Math.tan((f * RAD) / 2));
-    function project(c, P, x, y, z) {      // a point on the plan -> pixels in the view (null when it is behind the eye)
-      const dx = (x - c.x) * U, dy = (c.y - y) * U, dz = (z - c.z) * U, ch = Math.cos(c.h * RAD), sh = Math.sin(c.h * RAD), cp = Math.cos(c.p * RAD), sp = Math.sin(c.p * RAD);
-      const x1 = dx * ch + dz * sh, z1 = dz * ch - dx * sh, y2 = dy * cp + z1 * sp, z2 = z1 * cp - dy * sp;
-      if (z2 > -4) return null;
-      return [SW / 2 - (x1 * P) / z2, SH / 2 - (y2 * P) / z2];
+    const INK = '#1c2c44', GLASS = 'rgba(150,205,232,.26)', KICK = '#e7edf4', WALL_Z = '#f1f5f9', WALL_X = '#e3eaf2';
+    // ----- the building: seven spaces, each with its own walls and things -----
+    const CELLS = [], LABS = [], DOORS = {};
+    const space = (id, x0, z0, x1, z1, kind) => { const c = { id, x0, z0, x1, z1, kind, walls: [], items: [], tiles: [], lamps: [], air: [] }; CELLS.push(c); return c; };
+    const wallOf = (c, ax, at, a, b, kind, y0 = 0, y1 = HW) => c.walls.push({ ax, at, a, b, kind, y0, y1, side: Math.sign((ax === 'x' ? (c.x0 + c.x1) / 2 : (c.z0 + c.z1) / 2) - at) });
+    const leafOf = (c, name, hx, hz, dx, dz, len, ang) => { DOORS[name] = { v: 0, to: 0 }; c.items.push({ t: 'leaf', name, hx, hz, dx, dz, len, ang }); };
+    const boxOf = (c, x, z, w, d, h) => c.items.push({ t: 'box', x0: x, z0: z, x1: x + w, z1: z + d, h });
+    const dot = (c, t, x, z) => c.items.push({ t, x, z, x0: x - 2, z0: z - 2, x1: x + 2, z1: z + 2 });
+    const label = (cls, x, y, z, html, room = '') => LABS.push({ cls, x, y, z, html, room });
+    {
+      const gw = space('GW', 30, 12, 110, 136, 'ante'), a1 = space('A1', 110, 12, 285, 136, 'room'), a2 = space('A2', 285, 12, 460, 136, 'room'), co = space('CO', 30, 136, 460, 174, 'cor'),
+        al = space('AL', 30, 174, 110, 298, 'ante'), b1 = space('B1', 110, 174, 285, 298, 'room'), b2 = space('B2', 285, 174, 460, 298, 'room');
+      // outside walls: north and west stay tall (O); south and east are cut low in the top view so you can see in (F)
+      [gw, a1, a2].forEach((c) => wallOf(c, 'z', 12, c.x0, c.x1, 'O'));
+      [al, b1, b2].forEach((c) => wallOf(c, 'z', 298, c.x0, c.x1, 'F'));
+      [gw, al].forEach((c) => wallOf(c, 'x', 30, c.z0, c.z1, 'O'));
+      wallOf(co, 'x', 30, 136, 140, 'O'); wallOf(co, 'x', 30, 170, 174, 'O'); wallOf(co, 'x', 30, 140, 170, 'O', 24, HW);
+      [a2, co, b2].forEach((c) => wallOf(c, 'x', 460, c.z0, c.z1, 'F'));
+      // glass walls inside (G); every space opens to the corridor through a double door with a glass panel above it (L)
+      [a1, a2, b1, b2].forEach((c) => wallOf(c, 'x', c.x0, c.z0, c.z1, 'G'));
+      [[gw, 56], [a1, 230], [a2, 405], [al, 56], [b1, 230], [b2, 405]].forEach(([c, g]) => {
+        const north = c.z0 < 100, z = north ? 136 : 174, s = north ? 1 : -1;
+        wallOf(c, 'z', z, c.x0, g, 'G'); wallOf(c, 'z', z, g + 26, c.x1, 'G'); wallOf(c, 'z', z, g, g + 26, 'L', 24, HW);
+        leafOf(c, c.id, g, z, 1, 0, 13, 100 * s); leafOf(c, c.id, g + 26, z, -1, 0, 13, -100 * s);
+      });
+      leafOf(co, 'entry', 30, 140, 0, 1, 15, 100); leafOf(co, 'entry', 30, 170, 0, -1, 15, -100);
+      [70, 150, 230, 310, 390].forEach((x) => co.lamps.push([x, 148, x + 34, 162]));
+      RM.forEach((r) => {
+        const c = CELLS.find((q) => q.id === r.id), north = r.z < 100;
+        let n = 0;
+        (north ? [58, 86] : [66, 96]).forEach((dz) => [46, 82, 118, 154].forEach((dx) => { n++; c.tiles.push({ x: r.x + dx, z: r.z + dz, warn: r.id === 'B2' && n === 3 }); }));
+        c.air = c.tiles.map((t) => ({ t: 'air', x: t.x, z: t.z, warn: t.warn, x0: t.x - 0.5, z0: t.z - 0.5, x1: t.x + 0.5, z1: t.z + 0.5 }));
+        dot(c, 'sens', r.x + 19, r.z + RD - 22);
+        boxOf(c, r.x + 22, r.z + 24, 66, 15, 9);                                   // work benches, clear of the door and the walking path
+        if (north) boxOf(c, r.x + 30, r.z + 94, 56, 15, 9); else boxOf(c, r.x + 70, r.z + 102, 56, 15, 9);
+        label('', r.x + RW - 30, 3, r.z + RD - 12, `<b>${r.id}</b>ISO 7`, r.id);
+      });
+      boxOf(gw, 36, 16, 60, 9, 20);                                                // lockers
+      [[a1, 176, 62], [a2, 345, 80], [b1, 196, 268], [b2, 330, 220], [gw, 66, 100]].forEach(([c, x, z]) => dot(c, 'man', x, z));   // people in cleanroom suits
+      [['Gowning', 70, 74], ['Airlock', 70, 236], ['Corridor', 340, 155], ['Entry', 6, 155]].forEach(([t, x, z]) => label('sm', x, 3, z, t));
+      label('tag', 403, HW + 4, 240, 'FFU-07');
     }
-    function setCam(c) {
-      SW = stage.clientWidth || 1; SH = stage.clientHeight || 1;
-      const P = lens(c.f);
-      stage.style.perspective = P.toFixed(1) + 'px';
-      world.style.transform = `translateZ(${P.toFixed(1)}px) rotateX(${(-c.p).toFixed(3)}deg) rotateY(${c.h.toFixed(3)}deg) translate3d(${(-c.x * U).toFixed(1)}px,${(c.y * U).toFixed(1)}px,${(-c.z * U).toFixed(1)}px)`;
-      world.style.setProperty('--bh', (-c.h).toFixed(2) + 'deg');
-      labEls.forEach((e, i) => {
-        const L = LABS[i], q = project(c, P, L.x, L.y, L.z);
-        e.style.display = q ? '' : 'none';
-        if (q) e.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`;
+    // ----- camera and drawing tools -----
+    let stage = null, cv = null, ctx = null, labEls = [], SW = 1, SH = 1, cam = null, P = 1, ch = 1, sh = 0, cp = 1, sp = 0, clock = 0;
+    let cur = null, orbit = null, frameBox = BOX, mode = 'orbit', tour = null, tween = null, loopId = null, dirty = false, swallow = false, onPick = null, io = null, onScreen = true, lastT = 0, lastDraw = 0;
+    let cutL = 1, cutK = 1, cutTo = 1, sel = '', hover = null, flash = null, signW = 0, boxW = 0, boxH = 0, ro = null, labsOn = false, sharp = 2, slow = 0;        // cutK: 0 = full walls and ceiling (walking), 1 = cut open (top view)
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const aim = (c) => { cam = c; P = SH / (2 * Math.tan((c.f * RAD) / 2)); ch = Math.cos(c.h * RAD); sh = Math.sin(c.h * RAD); cp = Math.cos(c.p * RAD); sp = Math.sin(c.p * RAD); };
+    const toView = (x, y, z) => { const dx = x - cam.x, dy = cam.y - y, dz = z - cam.z, z1 = dz * ch - dx * sh; return [dx * ch + dz * sh, dy * cp + z1 * sp, dy * sp - z1 * cp]; };   // right, down, forward
+    const pt = (x, y, z) => { const v = toView(x, y, z); if (v[2] < NEAR) return null; const k = P / v[2]; return [SW / 2 + v[0] * k, SH / 2 + v[1] * k, k]; };
+    const clipTo = (a, b) => { const t = (NEAR - a[2]) / (b[2] - a[2]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, NEAR]; };
+    function shape(pts) {                 // 3D corners -> a path on the canvas, cut off at the eye; false when nothing is in front
+      const v = pts.map((p) => toView(p[0], p[1], p[2])), out = [];
+      for (let i = 0; i < v.length; i++) {
+        const a = v[i], b = v[(i + 1) % v.length];
+        if (a[2] >= NEAR) out.push(a);
+        if ((a[2] >= NEAR) !== (b[2] >= NEAR)) out.push(clipTo(a, b));
+      }
+      if (out.length < 3) return false;
+      ctx.beginPath();
+      out.forEach((p, i) => { const k = P / p[2]; if (i) ctx.lineTo(SW / 2 + p[0] * k, SH / 2 + p[1] * k); else ctx.moveTo(SW / 2 + p[0] * k, SH / 2 + p[1] * k); });
+      ctx.closePath();
+      return true;
+    }
+    const fill = (pts, color) => { if (shape(pts)) { ctx.fillStyle = color; ctx.fill(); } };
+    function seg(x0, y0, z0, x1, y1, z1) {        // adds one 3D line to the open path
+      let a = toView(x0, y0, z0), b = toView(x1, y1, z1);
+      if (a[2] < NEAR && b[2] < NEAR) return;
+      if (a[2] < NEAR) a = clipTo(a, b); else if (b[2] < NEAR) b = clipTo(b, a);
+      ctx.moveTo(SW / 2 + (a[0] * P) / a[2], SH / 2 + (a[1] * P) / a[2]); ctx.lineTo(SW / 2 + (b[0] * P) / b[2], SH / 2 + (b[1] * P) / b[2]);
+    }
+    const stroke = (color, w) => { ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke(); };
+    const thick = (units, x, y, z, lo, hi) => Math.max(lo, Math.min(hi, (units * P) / Math.max(NEAR, Math.hypot(x - cam.x, y - cam.y, z - cam.z))));   // a line width that shrinks with distance
+    const flatQ = (x0, z0, x1, z1, y) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]];
+    const wallQ = (w, y0, y1) => (w.ax === 'z' ? [[w.a, y0, w.at], [w.b, y0, w.at], [w.b, y1, w.at], [w.a, y1, w.at]] : [[w.at, y0, w.a], [w.at, y0, w.b], [w.at, y1, w.b], [w.at, y1, w.a]]);
+    const wallSeg = (w, t0, y0, t1, y1) => (w.ax === 'z' ? seg(t0, y0, w.at, t1, y1, w.at) : seg(w.at, y0, t0, w.at, y1, t1));
+    function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function grid(c, y, color) {
+      ctx.beginPath();
+      for (let x = Math.ceil((c.x0 + 0.01) / 25) * 25; x < c.x1; x += 25) seg(x, y, c.z0, x, y, c.z1);
+      for (let z = Math.ceil((c.z0 + 0.01) / 25) * 25; z < c.z1; z += 25) seg(c.x0, y, z, c.x1, y, z);
+      stroke(color, 1);
+    }
+    // ----- the parts -----
+    function drawWall(w) {
+      const mid = (w.a + w.b) / 2, mx = w.ax === 'z' ? mid : w.at, mz = w.ax === 'z' ? w.at : mid;
+      if (w.kind === 'L') {                         // glass above a door: gone in the top view
+        if (cutK >= 1) return;
+        ctx.globalAlpha = 1 - cutK;
+        fill(wallQ(w, w.y0, w.y1), GLASS);
+        ctx.beginPath(); wallSeg(w, w.a, w.y1, w.b, w.y1); wallSeg(w, w.a, w.y0, w.b, w.y0); stroke(INK, thick(0.9, mx, w.y1, mz, 1, 4));
+        ctx.globalAlpha = 1;
+        return;
+      }
+      const top = w.y0 ? w.y1 : HW * (w.kind === 'F' ? 1 - 0.73 * cutK : w.kind === 'G' ? 1 - 0.4 * cutK : 1);
+      if (w.kind === 'G') {
+        const kick = Math.min(7.5, top);
+        fill(wallQ(w, 0, kick), KICK); fill(wallQ(w, kick, top), GLASS);
+        ctx.beginPath();
+        for (let t = Math.ceil((w.a + 0.01) / 25) * 25; t < w.b; t += 25) wallSeg(w, t, kick, t, top);
+        wallSeg(w, w.a, kick, w.b, kick); stroke('rgba(15,27,45,.24)', 1);
+      } else {
+        fill(wallQ(w, w.y0, top), w.ax === 'z' ? WALL_Z : WALL_X);
+        ctx.beginPath();
+        for (let t = Math.ceil((w.a + 0.01) / 25) * 25; t < w.b; t += 25) wallSeg(w, t, w.y0, t, top);
+        stroke('rgba(15,27,45,.1)', 1);
+      }
+      ctx.beginPath(); wallSeg(w, w.a, top, w.b, top); stroke(INK, thick(w.kind === 'G' ? 1 : 1.3, mx, top, mz, 1, 5));
+    }
+    const leafTip = (it) => { const a = ease(DOORS[it.name].v) * it.ang * RAD, c = Math.cos(a), s = Math.sin(a); return [it.hx + (it.dx * c + it.dz * s) * it.len, it.hz + (it.dz * c - it.dx * s) * it.len]; };
+    function drawLeaf(it) {
+      const [tx, tz] = leafTip(it), h = 24 * (1 - 0.4 * cutK);
+      if (!shape([[it.hx, 0, it.hz], [tx, 0, tz], [tx, h, tz], [it.hx, h, it.hz]])) return;
+      ctx.fillStyle = 'rgba(150,205,232,.3)'; ctx.fill();
+      stroke('#55667c', thick(0.8, (it.hx + tx) / 2, h / 2, (it.hz + tz) / 2, 1, 4));
+      const gx = it.hx + (tx - it.hx) * 0.86, gz = it.hz + (tz - it.hz) * 0.86;
+      ctx.beginPath(); seg(gx, h * 0.4, gz, gx, h * 0.62, gz); stroke(INK, thick(1, gx, h / 2, gz, 1, 5));
+    }
+    function drawBox(b) {
+      if (cam.z > b.z1) fill([[b.x0, 0, b.z1], [b.x1, 0, b.z1], [b.x1, b.h, b.z1], [b.x0, b.h, b.z1]], '#c6d1dd');
+      else if (cam.z < b.z0) fill([[b.x0, 0, b.z0], [b.x1, 0, b.z0], [b.x1, b.h, b.z0], [b.x0, b.h, b.z0]], '#c6d1dd');
+      if (cam.x > b.x1) fill([[b.x1, 0, b.z0], [b.x1, 0, b.z1], [b.x1, b.h, b.z1], [b.x1, b.h, b.z0]], '#b3bfcd');
+      else if (cam.x < b.x0) fill([[b.x0, 0, b.z0], [b.x0, 0, b.z1], [b.x0, b.h, b.z1], [b.x0, b.h, b.z0]], '#b3bfcd');
+      if (cam.y > b.h && shape(flatQ(b.x0, b.z0, b.x1, b.z1, b.h))) { ctx.fillStyle = '#f3f6fa'; ctx.fill(); stroke('#d5dde7', 1); }
+    }
+    function drawMan(it) {
+      const a = pt(it.x, 0, it.z), b = pt(it.x, 17, it.z);
+      if (!a || !b || a[1] - b[1] < 3) return;
+      const u = (a[1] - b[1]) / 17, x = a[0], y = a[1];          // u = pixels for 10 cm
+      ctx.fillStyle = 'rgba(15,27,45,.13)'; ctx.beginPath(); ctx.ellipse(x, y, 3.3 * u, 0.9 * u, 0, 0, 7); ctx.fill();
+      ctx.lineWidth = Math.max(0.6, 0.16 * u); ctx.strokeStyle = '#98a9bd';
+      ctx.fillStyle = '#dde6ef'; ctx.beginPath(); ctx.rect(x - 2 * u, y - 7.6 * u, 1.8 * u, 7.6 * u); ctx.rect(x + 0.2 * u, y - 7.6 * u, 1.8 * u, 7.6 * u); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e6edf5'; rr(x - 3.5 * u, y - 13.3 * u, 1.3 * u, 6.2 * u, 0.6 * u); ctx.fill(); ctx.stroke(); rr(x + 2.2 * u, y - 13.3 * u, 1.3 * u, 6.2 * u, 0.6 * u); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f5f8fb'; rr(x - 2.3 * u, y - 13.7 * u, 4.6 * u, 7.1 * u, 1.1 * u); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y - 15.3 * u, 1.65 * u, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#55667c'; rr(x - 1.1 * u, y - 15.9 * u, 2.2 * u, 1 * u, 0.5 * u); ctx.fill();
+    }
+    function drawSens(it) {
+      const a = pt(it.x, 0, it.z), b = pt(it.x, 13, it.z);
+      if (!a || !b) return;
+      const u = b[2];
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); stroke('#24364d', Math.max(1, 0.75 * u));
+      ctx.beginPath(); ctx.arc(b[0], b[1] - 2.2 * u, 2.6 * u, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); stroke('#24364d', Math.max(1, 0.9 * u));
+      ctx.beginPath(); ctx.arc(b[0], b[1] - 2.2 * u, 1.25 * u, 0, 7); stroke('#0a7f93', Math.max(1, 0.9 * u));
+    }
+    function drawAir(it) {                         // clean air falling from the filter, as moving dashes
+      const top = HW - 3, bot = 2, step = 5.5, off = reduce ? 0 : ((clock / 1000) * 6) % step;
+      ctx.beginPath();
+      for (let y = top + step - off; y > bot; y -= step) { const y0 = Math.min(top, y), y1 = Math.max(bot, y - 2.6); if (y0 > y1) seg(it.x, y0, it.z, it.x, y1, it.z); }
+      stroke(it.warn ? 'rgba(200,110,0,.9)' : 'rgba(10,127,147,.75)', thick(1, it.x, 14, it.z, 1, 4));
+    }
+    function drawTile(t) {
+      const y = HW - 1.5;
+      if (!shape(flatQ(t.x - 7, t.z - 7, t.x + 7, t.z + 7, y))) return;
+      const w = thick(0.75, t.x, y, t.z, 1, 3.5), col = t.warn ? '#b86400' : '#24364d';
+      ctx.fillStyle = t.warn ? '#fbe3c6' : '#fff'; ctx.fill(); stroke(col, w);
+      ctx.globalAlpha = 0.65; ctx.beginPath(); seg(t.x - 7, y, t.z - 7, t.x + 7, y, t.z + 7); seg(t.x + 7, y, t.z - 7, t.x - 7, y, t.z + 7); stroke(col, w * 0.85); ctx.globalAlpha = 1;
+      if (!t.warn) return;
+      const u = reduce ? 0.45 : (clock % 1800) / 1800, r = 8 + 14 * u;      // the warning ring grows and fades
+      ctx.beginPath();
+      for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2, p = pt(t.x + r * Math.cos(a), y, t.z + r * Math.sin(a)); if (!p) return; if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }
+      ctx.globalAlpha = reduce ? 0.6 : 0.85 * (1 - u); stroke('#d97a12', thick(1.2, t.x, y, t.z, 1.5, 5)); ctx.globalAlpha = 1;
+    }
+    function ceiling(c) {
+      if (cutK >= 1) return;
+      ctx.globalAlpha = 1 - cutK;
+      fill(flatQ(c.x0, c.z0, c.x1, c.z1, HW), '#eef2f6'); grid(c, HW, 'rgba(15,27,45,.09)');
+      ctx.globalAlpha = 1;
+    }
+    function drawLamp(l) {
+      if (cutK >= 1) return;
+      ctx.globalAlpha = 1 - cutK;
+      fill(flatQ(l[0] - 4, l[1] - 4, l[2] + 4, l[3] + 4, HW - 0.4), 'rgba(255,255,255,.6)'); fill(flatQ(l[0], l[1], l[2], l[3], HW - 0.6), '#fff');
+      ctx.globalAlpha = 1;
+    }
+    // which of two things in a room can hide the other: 1 = a hides b, -1 = b hides a, 0 = neither
+    function inFront(a, b) {
+      let r = 0, v = 0;
+      if (a.x1 <= b.x0) { if (cam.x > a.x1 && cam.x < b.x0) return 0; r = cam.x <= a.x1 ? 1 : -1; }
+      else if (b.x1 <= a.x0) { if (cam.x > b.x1 && cam.x < a.x0) return 0; r = cam.x <= b.x1 ? -1 : 1; }
+      if (a.z1 <= b.z0) { if (cam.z > a.z1 && cam.z < b.z0) return 0; v = cam.z <= a.z1 ? 1 : -1; }
+      else if (b.z1 <= a.z0) { if (cam.z > b.z1 && cam.z < a.z0) return 0; v = cam.z <= b.z1 ? -1 : 1; }
+      return r && v && r !== v ? 0 : r || v;
+    }
+    function sorted(c) {                           // far things first, so near things are painted over them
+      const list = c.id === sel ? c.items.concat(c.air) : c.items.slice(), out = [];
+      list.forEach((it) => {
+        if (it.t === 'leaf') { const [tx, tz] = leafTip(it); it.x0 = Math.min(it.hx, tx) - 0.2; it.x1 = Math.max(it.hx, tx) + 0.2; it.z0 = Math.min(it.hz, tz) - 0.2; it.z1 = Math.max(it.hz, tz) + 0.2; }
+        it.far = Math.hypot((it.x0 + it.x1) / 2 - cam.x, (it.z0 + it.z1) / 2 - cam.z);
+      });
+      while (list.length) {
+        let k = -1, any = 0;
+        list.forEach((it, i) => { if (it.far > list[any].far) any = i; if (!list.some((o) => o !== it && inFront(it, o) > 0) && (k < 0 || it.far > list[k].far)) k = i; });
+        out.push(list.splice(k < 0 ? any : k, 1)[0]);
+      }
+      return out;
+    }
+    const DRAW = { leaf: drawLeaf, box: drawBox, man: drawMan, sens: drawSens, air: drawAir };
+    function drawCell(c) {
+      const below = cam.y < HW, far = [], near = [];
+      c.walls.forEach((w) => (((w.ax === 'x' ? cam.x : cam.z) - w.at) * w.side > 0 ? far : near).push(w));   // walls behind the space, walls in front of it
+      let col = c.kind === 'cor' ? '#e2eaf2' : c.kind === 'ante' ? '#ecf1f6' : c.id === sel ? '#c9ecf2' : c.id === hover ? '#e3f2f5' : '#f6f9fc';
+      if (flash && flash.id === c.id) col = mix(c.id === sel ? '#c9ecf2' : '#f6f9fc', '#86cfdc', 0.5 - 0.5 * Math.cos(((clock - flash.t0) / 550) * 2 * Math.PI));
+      fill(flatQ(c.x0, c.z0, c.x1, c.z1, 0), col); grid(c, 0, 'rgba(15,27,45,.07)');
+      if (below) ceiling(c);
+      far.forEach(drawWall);
+      if (below) { c.lamps.forEach(drawLamp); c.tiles.forEach(drawTile); }
+      sorted(c).forEach((it) => DRAW[it.t](it));
+      if (!below) { c.tiles.forEach(drawTile); ceiling(c); }
+      near.forEach(drawWall);
+    }
+    const gap = (v, a, b) => (v < a ? a - v : v > b ? v - b : 0);
+    function drawSign() {                          // the company sign over the entrance, seen from outside
+      if (cam.x > 26) return;
+      const p = pt(29, HW + 7, 155);
+      if (!p) return;
+      // drawn in its own units (1 unit = 10 cm, letters 68 cm high) and scaled as one piece
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(p[2] / 4, p[2] / 4);
+      ctx.font = "800 27px 'Plus Jakarta Sans','Segoe UI',sans-serif"; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      if (!signW) signW = ctx.measureText('Icent Cleanroom').width;
+      const s = 34, w = 20 + s + 12 + signW + 24, h = 52, x = -w / 2, y = -h / 2, lx = x + 20, ly = -s / 2, q = 8, g = 12, o = 7;
+      rr(x, y, w, h, 6); ctx.fillStyle = '#0c1726'; ctx.fill();
+      rr(lx, ly, s, s, 9); ctx.fillStyle = '#fff'; ctx.fill();
+      [[0, 0, '#0b7a8c'], [1, 0, 'rgba(11,46,54,.35)'], [0, 1, 'rgba(11,46,54,.35)'], [1, 1, '#0b7a8c']].forEach(([i, j, col]) => { rr(lx + o + i * g, ly + o + j * g, q, q, 1.8); ctx.fillStyle = col; ctx.fill(); });
+      ctx.fillStyle = '#fff'; ctx.fillText('Icent Cleanroom', lx + s + 12, 1);
+      ctx.restore();
+    }
+    function render() {
+      const w = boxW, h = boxH, dpr = Math.min(sharp, window.devicePixelRatio || 1);
+      if (!w || !h) return;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      SW = w; SH = h;
+      aim(cur);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
+      // sky above the horizon, ground below it
+      const hy = Math.max(0, Math.min(SH, SH / 2 - P * Math.tan(cam.p * RAD)));
+      if (hy > 0) { const g = ctx.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, '#b9d4f2'); g.addColorStop(1, '#eef4fb'); ctx.fillStyle = g; ctx.fillRect(0, 0, SW, hy); }
+      if (hy < SH) { const g = ctx.createLinearGradient(0, hy, 0, SH); g.addColorStop(0, '#e4ebf3'); g.addColorStop(1, '#cdd7e3'); ctx.fillStyle = g; ctx.fillRect(0, hy, SW, SH - hy); }
+      fill(flatQ(-420, 140, 30, 170, 0), '#eff3f8');                                              // the path to the entrance
+      [18, 12, 7, 3].forEach((e) => fill(flatQ(30 - e, 12 - e, 460 + e, 298 + e, 0), 'rgba(15,27,45,.045)'));   // a soft shadow under the building
+      fill(flatQ(30, 12, 460, 298, 0), '#eef2f7');
+      // spaces far from the eye first: by row (north, corridor, south), then along the row
+      CELLS.slice().sort((a, b) => (gap(cam.z, b.z0, b.z1) - gap(cam.z, a.z0, a.z1)) || (gap(cam.x, b.x0, b.x1) - gap(cam.x, a.x0, a.x1))).forEach(drawCell);
+      drawSign();
+      if (labsOn) labEls.forEach((e, i) => {
+        const L = LABS[i], q = pt(L.x, L.y, L.z), d = q ? '' : 'none', tf = q ? `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)` : '';
+        if (e._d !== d) { e._d = d; e.style.display = d; }
+        if (q && e._t !== tf) { e._t = tf; e.style.transform = tf; }
       });
     }
+    function pick(px, py) {                        // which room is under this point of the picture
+      if (!cur) return null;
+      aim(cur);
+      const vx = (px - SW / 2) / P, vy = (py - SH / 2) / P, dy = -sp - vy * cp;
+      if (dy > -1e-4) return null;
+      const t = -cam.y / dy, x = cam.x + t * (cp * sh + vx * ch - vy * sh * sp), z = cam.z + t * (vx * sh + vy * ch * sp - cp * ch), r = RM.find((q) => x > q.x && x < q.x + RW && z > q.z && z < q.z + RD);
+      return r ? r.id : null;
+    }
+    // ----- views -----
     // an orbit view: look at (tx, ty, tz) from distance d, with heading h, pitch p (down is +) and lens angle f
-    const eyeOf = (v) => { const cp = Math.cos(v.p * RAD); return { x: v.tx - v.d * cp * Math.sin(v.h * RAD), y: v.ty + v.d * Math.sin(v.p * RAD), z: v.tz + v.d * cp * Math.cos(v.h * RAD), h: v.h, p: v.p, f: v.f }; };
-    function fit(b, h, p, f) {             // the closest orbit view that keeps the box b = [x0, z0, x1, z1, height] inside the frame
-      SW = stage.clientWidth || 1; SH = stage.clientHeight || 1;
-      const v = { tx: (b[0] + b[2]) / 2, ty: 0, tz: (b[1] + b[3]) / 2, h, p, f, d: 0 }, pts = [], P = lens(f);
+    const eyeOf = (v) => { const c = Math.cos(v.p * RAD); return { x: v.tx - v.d * c * Math.sin(v.h * RAD), y: v.ty + v.d * Math.sin(v.p * RAD), z: v.tz + v.d * c * Math.cos(v.h * RAD), h: v.h, p: v.p, f: v.f }; };
+    function fit(b, h, p, f) {                     // the closest orbit view that keeps the box b = [x0, z0, x1, z1, height] inside the picture
+      SW = boxW || 1; SH = boxH || 1;
+      const v = { tx: (b[0] + b[2]) / 2, ty: 0, tz: (b[1] + b[3]) / 2, h, p, f, d: 0 }, pts = [];
       [b[0], b[2]].forEach((x) => [b[1], b[3]].forEach((z) => pts.push([x, 0, z], [x, b[4], z])));
-      const L = Math.min(34, SW * 0.05), T = 30, R = SW - L, B = SH - 34, sh = Math.sin(h * RAD), ch = Math.cos(h * RAD);
+      const L = Math.min(34, SW * 0.05), T = 30, R = SW - L, B = SH - 34, s = Math.sin(h * RAD), c = Math.cos(h * RAD);
       let bb = null;
       const inside = (d) => {
-        v.d = d;
-        const c = eyeOf(v), q = pts.map((m) => project(c, P, ...m));
+        v.d = d; aim(eyeOf(v));
+        const q = pts.map((m) => pt(m[0], m[1], m[2]));
         if (q.some((m) => !m)) return false;
         bb = [Math.min(...q.map((m) => m[0])), Math.min(...q.map((m) => m[1])), Math.max(...q.map((m) => m[0])), Math.max(...q.map((m) => m[1]))];
         return bb[0] >= L && bb[2] <= R && bb[1] >= T && bb[3] <= B;
@@ -1088,35 +1239,54 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
         for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (inside(mid)) hi = mid; else lo = mid; }
         inside(hi);
         if (pass === 2) break;
-        // slide the look-at point so the picture sits in the middle of the frame
+        // slide the look-at point so the picture sits in the middle
         const ox = ((bb[0] + bb[2]) / 2 - (L + R) / 2) * hi / P, oy = ((bb[1] + bb[3]) / 2 - (T + B) / 2) * hi / (P * Math.max(0.3, Math.sin(p * RAD)));
-        v.tx += ox * ch - oy * sh; v.tz += ox * sh + oy * ch;
+        v.tx += ox * c - oy * s; v.tz += ox * s + oy * c;
       }
       return v;
     }
     const homeView = () => fit(BOX, HOME_H, HOME_P, HOME_F);
-    let view = null;
-    const live = () => stage && stage.clientHeight > 0;
-    function go(b, ms = 900) {             // move the camera until the box b fills the frame
-      cancelAnimationFrame(rafId);
-      frame = b;
-      if (!live()) return;
-      const from = view || homeView(), to = fit(b, from.h, b === BOX ? HOME_P : 44, HOME_F);
-      if (reduce || !ms) { view = to; setCam(eyeOf(view)); return; }
-      const t0 = performance.now();
-      view = { ...from };
-      const step = (now) => {
-        const x = Math.min(1, (now - t0) / ms), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        Object.keys(to).forEach((k) => { view[k] = from[k] + (to[k] - from[k]) * e; });
-        setCam(eyeOf(view));
-        if (x < 1) rafId = requestAnimationFrame(step);
-      };
-      rafId = requestAnimationFrame(step);
-    }
-    const doors = (name, open) => stage.querySelectorAll(name ? `.leaf[data-door="${name}"]` : '.leaf').forEach((d) => d.classList.toggle('open', open));
+    const measure = () => { boxW = stage ? stage.clientWidth : 0; boxH = stage ? stage.clientHeight : 0; return boxH > 0; };
+    const live = () => stage && boxH > 0;
     const whole = (show) => { stage.querySelector('.whole').hidden = !show; };
+    const say = (txt) => { const cap = stage.querySelector('.cap'); cap.textContent = txt; cap.classList.toggle('on', !!txt); };
+    const doors = (name, open) => Object.keys(DOORS).forEach((k) => { if (!name || k === name) DOORS[k].to = open ? 1 : 0; });
+    const shut = () => Object.values(DOORS).forEach((d) => { d.v = d.to = 0; });
+    const move = (v, to, by) => (to > v ? Math.min(to, v + by) : Math.max(to, v - by));
+    // ----- one loop moves and draws everything -----
+    function tick(now) {
+      loopId = null;
+      if (!live() || !cur) return;
+      const dt = Math.min(0.1, Math.max(0, (now - lastT) / 1000));
+      lastT = now; clock = now;
+      let busy = false;
+      if (tour) { stepTour(now); busy = true; }
+      else if (tween) {
+        const x = Math.min(1, (now - tween.t0) / tween.ms), e = ease(x);
+        Object.keys(tween.to).forEach((k) => { orbit[k] = tween.from[k] + (tween.to[k] - tween.from[k]) * e; });
+        cur = eyeOf(orbit); busy = true;
+        if (x >= 1) tween = null;
+      }
+      if (cutL !== cutTo) { cutL = move(cutL, cutTo, dt / 0.85); cutK = cutL * cutL * (3 - 2 * cutL); busy = true; }
+      Object.values(DOORS).forEach((d) => { if (d.v !== d.to) { d.v = move(d.v, d.to, dt / 1.2); busy = true; } });
+      if (flash) { if (now - flash.t0 > 1650) flash = null; busy = true; }
+      // a slow phone gets a slightly less sharp picture instead of a jerky one
+      slow = busy && dt > 0.045 ? slow + 1 : 0;
+      if (slow > 24 && sharp > 1) { sharp -= 0.5; slow = 0; }
+      // while nothing moves, only the falling air and the warning ring are alive: about 30 pictures a second is enough
+      if (busy || dirty || (!reduce && now - lastDraw > 32)) { render(); lastDraw = now; dirty = false; }
+      if (busy || (!reduce && onScreen)) loopId = requestAnimationFrame(tick);
+    }
+    function kick() { dirty = true; if (!loopId && live() && cur) { lastT = performance.now(); loopId = requestAnimationFrame(tick); } }
+    function go(b, ms = 900) {                     // move the camera until the box b fills the picture
+      frameBox = b;
+      if (!live()) return;
+      const from = orbit || homeView(), to = fit(b, from.h, b === BOX ? HOME_P : 44, HOME_F);
+      if (reduce || !ms) { orbit = to; tween = null; } else { orbit = { ...from }; tween = { from: { ...from }, to, t0: performance.now(), ms }; }
+      cur = eyeOf(orbit); kick();
+    }
     // ----- the walk-in tour -----
-    // smooth path through timed stops; a stop marked rest is a full stop
+    // a smooth path through timed stops; a stop marked rest is a full stop
     function sample(K, t, keys) {
       let i = 0;
       while (i < K.length - 2 && t > K[i + 1].t) i++;
@@ -1126,19 +1296,17 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
       return o;
     }
     function finish() {
-      cancelAnimationFrame(rafId);
-      mode = 'orbit';
-      stage.classList.remove('tour');
-      stage.classList.add('cut', 'seen');
-      doors('', false);
-      frame = BOX; whole(false);
-      if (live()) { view = homeView(); setCam(eyeOf(view)); }
+      tour = null; tween = null; mode = 'orbit';
+      stage.classList.remove('tour'); stage.classList.add('seen'); labsOn = true;
+      shut(); cutL = cutK = cutTo = 1;
+      frameBox = BOX; whole(false);
+      if (live()) { orbit = homeView(); cur = eyeOf(orbit); kick(); }
     }
     function play() {
-      cancelAnimationFrame(rafId);
-      if (reduce || !live()) { finish(); return; }
-      frame = BOX; whole(false);
-      const id = curRoom(), r = RM.find((x) => x.id === id), watch = ROOMS[id].watch, cap = stage.querySelector('.cap'), home = homeView();
+      if (!measure()) return;
+      if (reduce) { finish(); return; }
+      frameBox = BOX; whole(false);
+      const id = sel || 'B2', r = RM.find((x) => x.id === id), watch = ROOMS[id].watch, home = homeView();
       const s = r.z > 100 ? 1 : -1, dx = r.x + 133, t1 = 3.4 + Math.max(1, (dx - 145) / 170);   // which side of the corridor, the door's centre, when the turn starts
       // part 1, on foot: time (s), where the eye is (x, height, z), heading (90 = east, 180 = south), pitch (down is +), lens angle
       const WALK = [
@@ -1156,76 +1324,90 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
         { t: T1 + 0.5, tx: W.x + D0 * cw * Math.sin(W.h * RAD), ty: W.y - D0 * Math.sin(W.p * RAD), tz: W.z - D0 * cw * Math.cos(W.h * RAD), d: D0, h: h1, p: W.p, f: W.f, rest: true },
         { t: T1 + 2.1, ...up, d: up.d * 1.1, rest: true },
         { t: T1 + 4.3, ...home, rest: true }
-      ], T = LIFT[2].t;
-      const say = (txt) => { cap.textContent = txt; cap.classList.toggle('on', !!txt); };
+      ];
       const cues = [[0.1, () => say('Main entrance')], [1.0, () => doors('entry', true)], [3.3, () => say('Clean corridor')], [t1 - 0.25, () => doors(id, true)], [t1 + 0.95, () => say('Room ' + id)],
-        [t1 + 2.0, () => say(watch ? 'Filter FFU-07 needs a check' : `Room ${id} · all readings normal`)], [T1 + 0.2, () => stage.classList.add('cut')], [T1 + 1.5, () => say('You are here · Room ' + id)],
-        [T1 + 3.3, () => say('')], [T1 + 3.5, () => stage.classList.add('seen')]];
-      let n = 0;
-      mode = 'tour';
-      doors('', false);
-      stage.classList.remove('cut', 'seen');
-      stage.classList.add('tour');
+        [t1 + 2.0, () => say(watch ? 'Filter FFU-07 needs a check' : `Room ${id} · all readings normal`)], [T1 + 0.2, () => { cutTo = 1; }], [T1 + 1.5, () => say('You are here · Room ' + id)],
+        [T1 + 3.3, () => say('')], [T1 + 3.5, () => { labsOn = true; stage.classList.add('seen'); }]];
+      tour = { WALK, LIFT, T1, T: LIFT[2].t, cues, n: 0, t0: performance.now() + 700 };       // hold the first picture while the panel fades in
+      tween = null; mode = 'tour';
+      shut(); cutL = cutK = cutTo = 0;
+      stage.classList.remove('seen'); stage.classList.add('tour'); labsOn = false;
       say('');
-      setCam(WALK[0]);
-      const t0 = performance.now() + 700;          // hold the first picture while the panel fades in
-      const step = (now) => {
-        const t = Math.max(0, (now - t0) / 1000);
-        while (n < cues.length && t >= cues[n][0]) cues[n++][1]();
-        if (t <= LIFT[0].t) {
-          const c = sample(WALK, Math.min(t, T1), ['x', 'y', 'z', 'h', 'p', 'f']);
-          c.y += 0.28 * Math.sin(t * 11.5) * Math.max(0, Math.min(1, t / 0.5, (T1 - 0.6 - t) / 0.6));   // a light walking bob
-          setCam(c);
-        } else setCam(eyeOf(sample(LIFT, Math.min(t, T), ['tx', 'ty', 'tz', 'd', 'h', 'p', 'f'])));
-        if (t < T) rafId = requestAnimationFrame(step); else finish();
-      };
-      rafId = requestAnimationFrame(step);
+      cur = { ...WALK[0] }; kick();
     }
-    function mount(host) {
-      const scene = build();
-      host.innerHTML = `<div class="w3 cut seen" role="group" aria-label="3D view of the cleanroom: entrance, gowning room, airlock, corridor and rooms A1, A2, B1 and B2. Filter FFU-07 in room B2 needs a check. Use the Room buttons above to select a room.">
-        <div class="wd" aria-hidden="true">${scene}</div>
-        <div class="labs" aria-hidden="true">${LABS.map((l) => `<span class="pin ${l.cls}">${l.html}</span>`).join('')}</div>
+    function stepTour(now) {
+      const o = tour, t = Math.max(0, (now - o.t0) / 1000);
+      while (o.n < o.cues.length && t >= o.cues[o.n][0]) o.cues[o.n++][1]();
+      if (t <= o.LIFT[0].t) {
+        cur = sample(o.WALK, Math.min(t, o.T1), ['x', 'y', 'z', 'h', 'p', 'f']);
+        cur.y += 0.28 * Math.sin(t * 11.5) * Math.max(0, Math.min(1, t / 0.5, (o.T1 - 0.6 - t) / 0.6));   // a light walking bob
+      } else cur = eyeOf(sample(o.LIFT, Math.min(t, o.T), ['tx', 'ty', 'tz', 'd', 'h', 'p', 'f']));
+      if (t >= o.T) finish();
+    }
+    function mount(host, cb) {
+      onPick = cb;
+      host.innerHTML = `<div class="w3 seen" role="group" aria-label="3D view of the cleanroom: entrance, gowning room, airlock, corridor and rooms A1, A2, B1 and B2. Filter FFU-07 in room B2 needs a check. Use the Room buttons above to select a room.">
+        <canvas aria-hidden="true"></canvas>
+        <div class="labs" aria-hidden="true">${LABS.map((l) => `<span class="pin ${l.cls}"${l.room ? ` data-room="${l.room}"` : ''}>${l.html}</span>`).join('')}</div>
         <div class="lbx t"></div><div class="lbx b"></div><p class="cap"></p>
         <button type="button" class="w3btn skip">Skip tour</button>
         <button type="button" class="w3btn replay"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play walk-in tour</button>
         <button type="button" class="w3btn whole" hidden>Whole floor</button>
         <p class="w3hint">Drag to look around · pick a room to zoom in</p>
       </div>`;
-      stage = host.firstElementChild; world = stage.querySelector('.wd'); labEls = [...stage.querySelectorAll('.pin')];
-      mode = 'orbit'; frame = BOX; view = null;
+      stage = host.firstElementChild; cv = stage.querySelector('canvas'); ctx = cv.getContext('2d'); labEls = [...stage.querySelectorAll('.pin')];
+      mode = 'orbit'; frameBox = BOX; orbit = cur = tour = tween = null; hover = flash = null; cutL = cutK = cutTo = 1; shut(); labsOn = true; signW = 0;
       stage.querySelector('.skip').addEventListener('click', finish);
       stage.querySelector('.replay').addEventListener('click', play);
       stage.querySelector('.whole').addEventListener('click', home);
-      // drag to look around; a press during the tour skips it
+      // drag to look around, press a room to select it; a press during the tour skips it
+      const under = (ev) => { const r = stage.getBoundingClientRect(); return ev.target.closest('button') ? null : pick(ev.clientX - r.left, ev.clientY - r.top); };
       let down = false, sx = 0, sy = 0, h0 = 0, p0 = 0;
       stage.addEventListener('pointerdown', (ev) => {
         if (ev.target.closest('button')) return;
         if (mode === 'tour') { swallow = true; finish(); return; }
-        if (!view) return;
-        down = true; swallow = false; sx = ev.clientX; sy = ev.clientY; h0 = view.h; p0 = view.p;
+        if (!orbit) return;
+        down = true; swallow = false; sx = ev.clientX; sy = ev.clientY; h0 = orbit.h; p0 = orbit.p;
       });
       stage.addEventListener('pointermove', (ev) => {
-        if (!down) return;
+        if (!down) {
+          if (ev.pointerType === 'mouse' && mode === 'orbit') { const id = under(ev); if (id !== hover) { hover = id; stage.classList.toggle('pick', !!id); kick(); } }
+          return;
+        }
         const dx = ev.clientX - sx, dy = ev.clientY - sy;
         if (!swallow && Math.hypot(dx, dy) < 6) return;
-        if (!swallow) { swallow = true; cancelAnimationFrame(rafId); stage.classList.add('drag'); try { stage.setPointerCapture(ev.pointerId); } catch (err) { /* older browsers */ } }
-        view = fit(frame, Math.max(275, Math.min(355, h0 - dx * 0.25)), Math.max(24, Math.min(66, p0 + dy * 0.2)), HOME_F);
-        setCam(eyeOf(view));
+        if (!swallow) { swallow = true; stage.classList.add('drag'); try { stage.setPointerCapture(ev.pointerId); } catch (err) { /* older browsers */ } }
+        tween = null;
+        orbit = fit(frameBox, Math.max(275, Math.min(355, h0 - dx * 0.25)), Math.max(24, Math.min(66, p0 + dy * 0.2)), HOME_F);
+        cur = eyeOf(orbit); kick();
       });
       const up = () => { down = false; stage.classList.remove('drag'); };
       stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-      stage.addEventListener('click', (ev) => { if (swallow && !ev.target.closest('button')) { swallow = false; ev.stopPropagation(); } }, true);
-      if (live()) { view = homeView(); setCam(eyeOf(view)); }
+      stage.addEventListener('pointerleave', () => { if (hover) { hover = null; stage.classList.remove('pick'); kick(); } });
+      stage.addEventListener('click', (ev) => {
+        if (ev.target.closest('button')) return;
+        if (swallow) { swallow = false; return; }
+        const id = mode === 'orbit' ? under(ev) : null;
+        if (id && onPick) onPick(id);
+      });
+      if (io) io.disconnect();
+      onScreen = true;
+      if ('IntersectionObserver' in window) { io = new IntersectionObserver((en) => { onScreen = en[en.length - 1].isIntersecting; if (onScreen) kick(); }); io.observe(stage); }
+      // follow every change of size (window, phone turned, page shown again)
+      if (ro) ro.disconnect();
+      if ('ResizeObserver' in window) { ro = new ResizeObserver(() => { const w = boxW, h = boxH; measure(); if (boxW !== w || boxH !== h) layout(); }); ro.observe(stage); }
+      if (measure()) { orbit = homeView(); cur = eyeOf(orbit); kick(); }
     }
+    function layout() { if (!measure()) return; if (mode !== 'tour') { tween = null; orbit = fit(frameBox, orbit ? orbit.h : HOME_H, orbit ? orbit.p : HOME_P, HOME_F); cur = eyeOf(orbit); } kick(); }
     function focus(id) { if (!stage) return; if (mode === 'tour') finish(); const r = RM.find((x) => x.id === id); whole(true); go([r.x - 10, r.z - 10, r.x + RW + 10, r.z + RD + 10, 12]); }
-    function ffu() { if (!stage) return; if (mode === 'tour') finish(); whole(true); go([338, 190, 458, 282, 12]); }
+    function ffu() { if (!stage) return; if (mode === 'tour') finish(); whole(true); go([343, 194, 463, 286, 12]); }
     function home() { if (!stage) return; whole(false); go(BOX); }
     return {
-      mount, play, focus, ffu, home,
-      unmount() { cancelAnimationFrame(rafId); stage = world = view = null; labEls = []; },
-      stop() { if (stage && mode === 'tour') finish(); },
-      layout() { if (live() && mode !== 'tour') { cancelAnimationFrame(rafId); view = fit(frame, view ? view.h : HOME_H, view ? view.p : HOME_P, HOME_F); setCam(eyeOf(view)); } }
+      mount, play, focus, ffu, home, layout,
+      select(id) { sel = id; if (stage) kick(); },
+      flash(id) { if (stage && !reduce) { flash = { id, t0: performance.now() }; kick(); } },
+      unmount() { cancelAnimationFrame(loopId); loopId = null; if (io) io.disconnect(); if (ro) ro.disconnect(); io = ro = null; boxW = boxH = 0; stage = cv = ctx = orbit = cur = tour = tween = null; labEls = []; },
+      stop() { if (stage && mode === 'tour') finish(); }
     };
   })();
   let planView = '3d', tourArmed = false;
@@ -1233,7 +1415,7 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
   function drawPlan() {
     const room = curRoom(), host = $('#dashPlan');
     host.parentElement.classList.toggle('iso', planView === '3d');
-    if (planView === '3d') w3.mount(host); else { w3.unmount(); host.innerHTML = planSVG(false); }
+    if (planView === '3d') w3.mount(host, (id) => setRoom(id)); else { w3.unmount(); host.innerHTML = planSVG(false); }
     selectRoom(room);
     $$('#dashPlan .room').forEach((g) => g.addEventListener('click', () => setRoom(g.getAttribute('data-room'))));
   }
@@ -2008,6 +2190,7 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
   function selectRoom(id) {
     $$('.roomBtn').forEach((x) => x.setAttribute('aria-pressed', x.dataset.room === id ? 'true' : 'false'));
     $$('#dashPlan [data-room]').forEach((g) => g.classList.toggle('sel', g.getAttribute('data-room') === id));
+    w3.select(id);
   }
   // one selected room for the whole app: Overview readings, AI insight, floor plan and Rooms page
   function setRoom(id) {
@@ -2026,7 +2209,7 @@ kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid var(
     selectRoom(room);
     const plan = $('#dashPlan');
     plan.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    if (planView === '3d') { if (ROOMS[room].watch) w3.ffu(); else w3.focus(room); }
+    if (planView === '3d') { if (ROOMS[room].watch) w3.ffu(); else { w3.focus(room); w3.flash(room); } }
     if (ROOMS[room].watch) { const f = plan.querySelector('#ffu07 .ping'); if (f) replay(f); }
     else $$(`#dashPlan .room[data-room="${room}"]`).forEach((g) => { g.classList.remove('flash'); void g.getBoundingClientRect(); g.classList.add('flash'); });
   });
