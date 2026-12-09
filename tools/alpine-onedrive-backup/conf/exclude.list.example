@@ -1,0 +1,22 @@
+# /etc/onedrive-backup/exclude.list  (rclone filter syntax, one pattern per line)
+# Lines starting with # or ; are comments.
+
+# editor / office temp files
+~$*
+*.tmp
+*.swp
+.~lock.*#
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.Trash-*/**
+lost+found/**
+.Spotlight-V100/**
+.fseventsd/**
+
+# uncomment to skip big or rebuildable things
+#node_modules/**
+#.cache/**
+#*.iso

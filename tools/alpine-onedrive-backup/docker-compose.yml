@@ -1,0 +1,26 @@
+services:
+  onedrive-backup:
+    build: .
+    image: onedrive-backup:local
+    container_name: onedrive-backup
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      BACKUP_SCHEDULE: ${BACKUP_SCHEDULE:-15 2 * * *}   # minute hour day month weekday
+      SOURCE_LABEL: ${SOURCE_LABEL:-files}               # folder name used on OneDrive
+      REMOTE: ${REMOTE:-onedrive}
+      REMOTE_PATH: ${REMOTE_PATH:-Backups/alpine-backup}
+      RETENTION_DAYS: ${RETENTION_DAYS:-30}
+      TRANSFERS: ${TRANSFERS:-4}
+      BWLIMIT: ${BWLIMIT:-}
+      EXTRA_FLAGS: ${EXTRA_FLAGS:-}
+      ALLOW_EMPTY_SOURCE: ${ALLOW_EMPTY_SOURCE:-0}
+      HEALTHCHECK_URL: ${HEALTHCHECK_URL:-}
+      RUN_ON_START: ${RUN_ON_START:-0}
+    volumes:
+      # THE FOLDER TO BACK UP (read-only: the backup can never modify your files)
+      - ${SOURCE_DIR:?Set SOURCE_DIR in .env to the folder you want to back up}:/source:ro
+      # OneDrive login + settings (rclone.conf holds your token - keep it private)
+      - ./data/config:/config
+      # run status and log
+      - ./data/state:/var/lib/onedrive-backup

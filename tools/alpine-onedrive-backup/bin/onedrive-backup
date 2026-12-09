@@ -1,0 +1,619 @@
+#!/bin/sh
+# onedrive-backup — mirror selected folders to OneDrive (via rclone), keeping history.
+#
+# POSIX sh; written for BusyBox ash (Alpine Linux) and tested under dash.
+#
+# Layout created on OneDrive, per selected folder:
+#   <REMOTE_PATH>/<label>/current/              mirror of the folder (what you have now)
+#   <REMOTE_PATH>/<label>/archive/<UTC stamp>/  files that run changed or deleted (old versions)
+#
+# Run `onedrive-backup help` for the commands.
+
+set -u
+
+PROG=onedrive-backup
+VERSION=1.0.0
+
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH
+export PATH
+
+CONF_DIR=${ONEDRIVE_BACKUP_CONF_DIR:-/etc/onedrive-backup}
+CONF_FILE=$CONF_DIR/backup.conf
+SOURCES_FILE=$CONF_DIR/sources.list
+CRONTAB_FILE=${ONEDRIVE_BACKUP_CRONTAB:-/etc/crontabs/root}
+SELF=${ONEDRIVE_BACKUP_SELF:-/usr/local/bin/onedrive-backup}
+TAB=$(printf '\t')
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+
+# log: stdout + log file.   warn/die: stderr + log file.
+_stamp() { date '+%Y-%m-%d %H:%M:%S'; }
+_tofile() { printf '%s\n' "$1" >>"${LOG_FILE:-/dev/null}" 2>/dev/null || true; }
+log()  { _m="$(_stamp) $*"; printf '%s\n' "$_m"; _tofile "$_m"; }
+warn() { _m="$(_stamp) WARNING: $*"; printf '%s\n' "$_m" >&2; _tofile "$_m"; }
+die()  { _m="$(_stamp) ERROR: $*"; printf '%s\n' "$_m" >&2; _tofile "$_m"; exit 1; }
+# usage errors never touch the log file
+usage_die() { printf '%s: %s\n' "$PROG" "$*" >&2; printf "Try '%s help'.\n" "$PROG" >&2; exit 64; }
+
+load_config() {
+    if [ -f "$CONF_FILE" ]; then
+        # shellcheck disable=SC1090
+        . "$CONF_FILE"
+    fi
+    : "${REMOTE:=onedrive}"
+    : "${REMOTE_PATH:=Backups/$(hostname)}"
+    : "${RETENTION_DAYS:=30}"
+    : "${TRANSFERS:=4}"
+    : "${BWLIMIT:=}"
+    : "${EXTRA_FLAGS:=}"
+    : "${EXCLUDE_FILE:=$CONF_DIR/exclude.list}"
+    : "${ALLOW_EMPTY_SOURCE:=0}"
+    : "${HEALTHCHECK_URL:=}"
+    : "${STATE_DIR:=/var/lib/onedrive-backup}"
+    : "${LOG_FILE:=/var/log/onedrive-backup.log}"
+    : "${RCLONE_CONFIG:=$CONF_DIR/rclone.conf}"
+    export RCLONE_CONFIG
+
+    # strip leading/trailing slashes from the OneDrive folder
+    REMOTE_PATH=$(printf '%s' "$REMOTE_PATH" | sed 's#^/*##; s#/*$##')
+
+    case $RETENTION_DAYS in ''|*[!0-9]*) die "RETENTION_DAYS must be a whole number (0 = keep forever), got '$RETENTION_DAYS'" ;; esac
+    case $TRANSFERS in ''|*[!0-9]*|0) die "TRANSFERS must be a positive whole number, got '$TRANSFERS'" ;; esac
+}
+
+need_rclone() {
+    command -v rclone >/dev/null 2>&1 || die "rclone is not installed (Alpine: apk add rclone)"
+}
+
+# remote_base <label>  ->  remote:path/label
+remote_base() {
+    if [ -n "$REMOTE_PATH" ]; then
+        printf '%s:%s/%s' "$REMOTE" "$REMOTE_PATH" "$1"
+    else
+        printf '%s:%s' "$REMOTE" "$1"
+    fi
+}
+
+dir_nonempty() { [ -n "$(ls -A "$1" 2>/dev/null | head -n 1)" ]; }
+
+# --------------------------------------------------------------------------
+# sources.list handling
+#   one folder per line:   /srv/files
+#                          /srv/files => label-on-onedrive
+#   lines starting with # are comments
+# --------------------------------------------------------------------------
+
+# split_line <line>  -> sets L_PATH and L_LABEL; returns 1 for blank/comment lines
+split_line() {
+    _l=$(printf '%s' "$1" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+    case $_l in ''|'#'*) return 1 ;; esac
+    case $_l in
+        *' => '*) L_PATH=${_l%% => *}; L_LABEL=${_l#* => } ;;
+        *)        L_PATH=$_l; L_LABEL= ;;
+    esac
+    while [ "${L_PATH%/}" != "$L_PATH" ]; do L_PATH=${L_PATH%/}; done
+    [ -n "$L_LABEL" ] || L_LABEL=$(basename "$L_PATH")
+    L_LABEL=$(printf '%s' "$L_LABEL" | sed 's/[^A-Za-z0-9._ -]/_/g')
+    return 0
+}
+
+# parse_sources -> sets SOURCES_PARSED to "label<TAB>path" lines; returns 1 and sets
+# PARSE_ERR if the list is empty or invalid.
+parse_sources() {
+    SOURCES_PARSED=""
+    PARSE_ERR=""
+    _seen="|"
+    if [ ! -f "$SOURCES_FILE" ]; then
+        PARSE_ERR="no folders selected yet ($SOURCES_FILE does not exist). Run: $PROG select /path/to/folder"
+        return 1
+    fi
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        split_line "$_line" || continue
+        case $L_PATH in
+            '')  PARSE_ERR="refusing to back up '/' - select a specific folder"; return 1 ;;
+            /*)  ;;
+            *)   PARSE_ERR="folder must be an absolute path: $L_PATH"; return 1 ;;
+        esac
+        case $L_LABEL in
+            ''|.|..) PARSE_ERR="invalid label for $L_PATH - give one with: $PROG select $L_PATH <label>"; return 1 ;;
+        esac
+        case $_seen in
+            *"|$L_LABEL|"*) PARSE_ERR="two folders would use the label '$L_LABEL' - give one a different label (path => label)"; return 1 ;;
+        esac
+        _seen="$_seen$L_LABEL|"
+        SOURCES_PARSED="$SOURCES_PARSED$L_LABEL$TAB$L_PATH
+"
+    done <"$SOURCES_FILE"
+    if [ -z "$SOURCES_PARSED" ]; then
+        PARSE_ERR="no folders selected yet. Run: $PROG select /path/to/folder"
+        return 1
+    fi
+    return 0
+}
+
+# --------------------------------------------------------------------------
+# run
+# --------------------------------------------------------------------------
+
+LOCK_DIR=
+cleanup() {
+    [ -n "$LOCK_DIR" ] && rm -rf "$LOCK_DIR"
+    return 0
+}
+
+lock_holder_alive() {
+    _pid=$1
+    [ -n "$_pid" ] || return 1
+    kill -0 "$_pid" 2>/dev/null || return 1
+    # guard against pid reuse after a reboot/restart: the holder must be us
+    if [ -r "/proc/$_pid/cmdline" ]; then
+        tr '\0' ' ' <"/proc/$_pid/cmdline" | grep -q "$PROG" || return 1
+    fi
+    return 0
+}
+
+acquire_lock() {
+    _lock=$STATE_DIR/run.lock
+    if ! mkdir "$_lock" 2>/dev/null; then
+        _old=$(cat "$_lock/pid" 2>/dev/null || true)
+        if lock_holder_alive "$_old"; then
+            log "Another backup is already running (pid $_old); not starting a second one."
+            exit 2
+        fi
+        log "Removing stale lock left by pid ${_old:-unknown}."
+        rm -rf "$_lock"
+        mkdir "$_lock" 2>/dev/null || die "cannot create lock $_lock"
+    fi
+    LOCK_DIR=$_lock
+    printf '%s\n' "$$" >"$LOCK_DIR/pid"
+    trap cleanup EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+}
+
+rotate_log() {
+    [ -f "$LOG_FILE" ] || return 0
+    _size=$(wc -c <"$LOG_FILE" 2>/dev/null | tr -d ' ')
+    [ "${_size:-0}" -gt 5242880 ] || return 0
+    [ -f "$LOG_FILE.1" ] && mv -f "$LOG_FILE.1" "$LOG_FILE.2"
+    mv -f "$LOG_FILE" "$LOG_FILE.1"
+    : >"$LOG_FILE"
+}
+
+ping_health() {
+    [ -n "$HEALTHCHECK_URL" ] || return 0
+    _url=$HEALTHCHECK_URL$1
+    if command -v wget >/dev/null 2>&1; then
+        wget -q -T 15 -O /dev/null "$_url" || warn "healthcheck ping failed ($_url)"
+    elif command -v curl >/dev/null 2>&1; then
+        curl -fsS -m 15 -o /dev/null "$_url" || warn "healthcheck ping failed ($_url)"
+    else
+        warn "HEALTHCHECK_URL is set but neither wget nor curl is available"
+    fi
+}
+
+# check_source <label> <path>
+check_source() {
+    [ -d "$2" ] || { warn "[$1] source folder is missing or not a directory: $2"; return 1; }
+    { [ -r "$2" ] && [ -x "$2" ]; } || { warn "[$1] source folder is not readable: $2"; return 1; }
+    if [ "$ALLOW_EMPTY_SOURCE" != 1 ] && ! dir_nonempty "$2"; then
+        warn "[$1] source folder is empty: $2 - refusing to mirror an empty folder (is the disk or share mounted?). Set ALLOW_EMPTY_SOURCE=1 if that is really intended."
+        return 1
+    fi
+    return 0
+}
+
+# prune_archives <base>: delete archive/<stamp> folders older than RETENTION_DAYS.
+# Age comes from the folder NAME (when the run happened), never from file mtimes -
+# a file deleted yesterday may have been last edited years ago and must still be kept.
+prune_archives() {
+    [ "$RETENTION_DAYS" -gt 0 ] || return 0
+    _cut=$(date -u -d "@$(( $(date +%s) - RETENTION_DAYS * 86400 ))" +%Y%m%d%H%M%S 2>/dev/null) || {
+        warn "cannot compute retention cut-off (date -d @N unsupported?); skipping prune"
+        return 0
+    }
+    _dirs=$(rclone lsf --dirs-only "$1/archive" </dev/null 2>/dev/null) || return 0
+    printf '%s\n' "$_dirs" | while IFS= read -r _d; do
+        _d=${_d%/}
+        case $_d in
+            [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T[0-9][0-9][0-9][0-9][0-9][0-9]Z) ;;
+            *) continue ;;
+        esac
+        _n=${_d%Z}; _n=${_n%T*}${_n#*T}
+        if [ "$_n" -lt "$_cut" ]; then
+            log "  pruning archived versions from $_d (older than $RETENTION_DAYS days)"
+            rclone purge "$1/archive/$_d" </dev/null >/dev/null 2>&1 || warn "could not prune $1/archive/$_d"
+        fi
+    done
+    return 0
+}
+
+# backup_one <label> <path>
+backup_one() {
+    _label=$1; _src=$2
+    _base=$(remote_base "$_label")
+    log "[$_label] $_src -> $_base/current"
+    check_source "$_label" "$_src" || return 1
+
+    _ts=$(date -u +%Y%m%dT%H%M%SZ)
+    set -- sync "$_src" "$_base/current" \
+        --backup-dir "$_base/archive/$_ts" \
+        --create-empty-src-dirs \
+        --transfers "$TRANSFERS" \
+        --log-file "$LOG_FILE" --log-level INFO --stats 5m --stats-one-line
+    [ -z "$BWLIMIT" ]  || set -- "$@" --bwlimit "$BWLIMIT"
+    [ ! -s "$EXCLUDE_FILE" ] || set -- "$@" --exclude-from "$EXCLUDE_FILE"
+    [ "$DRY" != 1 ]    || set -- "$@" --dry-run
+    [ ! -t 1 ]         || set -- "$@" --progress
+    if [ -n "$EXTRA_FLAGS" ]; then
+        set -f
+        # shellcheck disable=SC2086
+        set -- "$@" $EXTRA_FLAGS
+        set +f
+    fi
+
+    if rclone "$@" </dev/null; then
+        log "[$_label] sync complete"
+        [ "$DRY" = 1 ] || prune_archives "$_base"
+        return 0
+    fi
+    _rc=$?
+    warn "[$_label] rclone failed with exit code $_rc - see $LOG_FILE"
+    return 1
+}
+
+write_status() {
+    _prev=$(sed -n 's/^last_success=//p' "$STATE_DIR/last_run" 2>/dev/null)
+    _ok_at=${_prev:-never}
+    [ "$1" = success ] && _ok_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    {
+        printf 'started=%s\n' "$START_ISO"
+        printf 'finished=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        printf 'result=%s\n' "$1"
+        printf 'folders_ok=%s\n' "$OK"
+        printf 'folders_failed=%s\n' "$FAILED"
+        printf 'last_success=%s\n' "$_ok_at"
+    } >"$STATE_DIR/last_run"
+}
+
+cmd_run() {
+    DRY=0
+    while [ $# -gt 0 ]; do
+        case $1 in
+            -n|--dry-run) DRY=1 ;;
+            -h|--help) printf 'Usage: %s run [--dry-run]\n' "$PROG"; return 0 ;;
+            *) usage_die "unknown option for run: $1" ;;
+        esac
+        shift
+    done
+
+    load_config
+    mkdir -p "$STATE_DIR" "$(dirname "$LOG_FILE")" || die "cannot create $STATE_DIR / log directory"
+    rotate_log
+    need_rclone
+    parse_sources || die "$PARSE_ERR"
+    acquire_lock
+
+    START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    OK=0; FAILED=0
+    log "=== backup started$( [ "$DRY" = 1 ] && printf ' (dry run)') -> $REMOTE:$REMOTE_PATH ==="
+    while IFS=$TAB read -r _lbl _pth; do
+        [ -n "$_lbl" ] || continue
+        if backup_one "$_lbl" "$_pth"; then OK=$((OK + 1)); else FAILED=$((FAILED + 1)); fi
+    done <<EOF
+$SOURCES_PARSED
+EOF
+
+    if [ "$FAILED" -eq 0 ]; then
+        log "=== backup finished: $OK folder(s) OK ==="
+        [ "$DRY" = 1 ] || { write_status success; ping_health ""; }
+        return 0
+    fi
+    log "=== backup finished WITH ERRORS: $OK ok, $FAILED failed ==="
+    [ "$DRY" = 1 ] || { write_status failed; ping_health "/fail"; }
+    return 1
+}
+
+# --------------------------------------------------------------------------
+# select / unselect / sources
+# --------------------------------------------------------------------------
+
+cmd_select() {
+    [ $# -ge 1 ] && [ $# -le 2 ] || usage_die "usage: $PROG select <folder> [label]"
+    _p=$(cd "$1" 2>/dev/null && pwd -P) || usage_die "not a directory: $1"
+    [ "$_p" != "/" ] || usage_die "refusing to back up '/' - select a specific folder"
+    _lab=${2:-}
+    case $_lab in
+        *[!A-Za-z0-9._\ -]*) usage_die "label may only contain letters, digits, space, '.', '_' and '-'" ;;
+    esac
+    case $_p in *' => '*) usage_die "folder path may not contain ' => '" ;; esac
+
+    mkdir -p "$CONF_DIR" || die "cannot create $CONF_DIR"
+    [ -f "$SOURCES_FILE" ] || : >"$SOURCES_FILE"
+
+    # already selected?
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        split_line "$_line" || continue
+        if [ "$L_PATH" = "$_p" ]; then
+            printf 'Already selected: %s (label %s)\n' "$L_PATH" "$L_LABEL"
+            return 0
+        fi
+    done <"$SOURCES_FILE"
+
+    cp "$SOURCES_FILE" "$SOURCES_FILE.bak"
+    if [ -n "$_lab" ]; then
+        printf '%s => %s\n' "$_p" "$_lab" >>"$SOURCES_FILE"
+    else
+        printf '%s\n' "$_p" >>"$SOURCES_FILE"
+    fi
+    if ! parse_sources; then
+        mv -f "$SOURCES_FILE.bak" "$SOURCES_FILE"
+        usage_die "$PARSE_ERR"
+    fi
+    rm -f "$SOURCES_FILE.bak"
+    printf 'Selected: %s\n' "$_p"
+}
+
+cmd_unselect() {
+    [ $# -eq 1 ] || usage_die "usage: $PROG unselect <folder|label>"
+    [ -f "$SOURCES_FILE" ] || usage_die "no folders are selected"
+    _want=$1
+    case $_want in /*) _want=$(cd "$_want" 2>/dev/null && pwd -P || printf '%s' "$_want") ;; esac
+    _tmp=$(mktemp "${TMPDIR:-/tmp}/$PROG.XXXXXX") || die "mktemp failed"
+    _removed=0
+    while IFS= read -r _line || [ -n "$_line" ]; do
+        if split_line "$_line" && { [ "$L_PATH" = "$_want" ] || [ "$L_LABEL" = "$_want" ]; }; then
+            _removed=$((_removed + 1))
+            continue
+        fi
+        printf '%s\n' "$_line" >>"$_tmp"
+    done <"$SOURCES_FILE"
+    if [ "$_removed" -eq 0 ]; then
+        rm -f "$_tmp"
+        usage_die "no selected folder matches '$1'"
+    fi
+    cat "$_tmp" >"$SOURCES_FILE"
+    rm -f "$_tmp"
+    printf 'Removed %s folder(s) from the backup selection. Files already on OneDrive were left untouched.\n' "$_removed"
+}
+
+cmd_sources() {
+    parse_sources || { printf '%s\n' "$PARSE_ERR"; return 1; }
+    printf '%s\n' "$SOURCES_PARSED" | while IFS=$TAB read -r _lbl _pth; do
+        [ -n "$_lbl" ] || continue
+        printf '  %s  ->  OneDrive: %s\n' "$_pth" "$(remote_base "$_lbl" | sed 's/^[^:]*://')/current"
+    done
+}
+
+# --------------------------------------------------------------------------
+# schedule
+# --------------------------------------------------------------------------
+
+cmd_schedule() {
+    case ${1:-} in
+        ''|--show)
+            _line=$(grep "# $PROG\$" "$CRONTAB_FILE" 2>/dev/null) || { printf 'No schedule is installed.\n'; return 0; }
+            printf '%s\n' "$_line"
+            ;;
+        --remove)
+            [ -f "$CRONTAB_FILE" ] || { printf 'No schedule is installed.\n'; return 0; }
+            _tmp=$(mktemp "${TMPDIR:-/tmp}/$PROG.XXXXXX") || die "mktemp failed"
+            grep -v "# $PROG\$" "$CRONTAB_FILE" >"$_tmp" 2>/dev/null
+            cat "$_tmp" >"$CRONTAB_FILE"; rm -f "$_tmp"
+            printf 'Schedule removed.\n'
+            ;;
+        *)
+            _expr=$1
+            case $_expr in *[!0-9*/,\ -]*) usage_die "schedule may only use digits, '*', '/', ',' and '-' (example: \"15 2 * * *\")" ;; esac
+            # shellcheck disable=SC2046
+            [ "$(set -f; set -- $_expr; echo $#)" -eq 5 ] || usage_die "schedule needs exactly 5 fields: minute hour day-of-month month weekday (example: \"15 2 * * *\")"
+            mkdir -p "$(dirname "$CRONTAB_FILE")" || die "cannot create $(dirname "$CRONTAB_FILE")"
+            _tmp=$(mktemp "${TMPDIR:-/tmp}/$PROG.XXXXXX") || die "mktemp failed"
+            {
+                grep -v "# $PROG\$" "$CRONTAB_FILE" 2>/dev/null
+                printf "%s ONEDRIVE_BACKUP_CONF_DIR='%s' %s run >/dev/null 2>&1 # %s\n" "$_expr" "$CONF_DIR" "$SELF" "$PROG"
+            } >"$_tmp"
+            cat "$_tmp" >"$CRONTAB_FILE"; rm -f "$_tmp"
+            chmod 600 "$CRONTAB_FILE" 2>/dev/null || true   # BusyBox crond ignores loose-permission crontabs
+            printf 'Scheduled: %s\n' "$_expr"
+            ;;
+    esac
+}
+
+# --------------------------------------------------------------------------
+# status / list / check / restore / setup
+# --------------------------------------------------------------------------
+
+cmd_status() {
+    load_config
+    printf 'OneDrive target : %s:%s\n' "$REMOTE" "$REMOTE_PATH"
+    printf 'Keep old files  : %s\n' "$([ "$RETENTION_DAYS" -gt 0 ] && printf '%s days' "$RETENTION_DAYS" || printf 'forever')"
+    printf 'Schedule        : %s\n' "$(grep "# $PROG\$" "$CRONTAB_FILE" 2>/dev/null | sed "s/ ONEDRIVE_BACKUP_CONF_DIR.*//" || true)"
+    printf 'Selected folders:\n'
+    cmd_sources || true
+    printf '\n'
+    if [ -f "$STATE_DIR/last_run" ]; then
+        printf 'Last run:\n'
+        sed 's/^/  /' "$STATE_DIR/last_run"
+    else
+        printf 'Last run: none yet\n'
+    fi
+    if [ -f "$LOG_FILE" ]; then
+        printf '\nLast log lines (%s):\n' "$LOG_FILE"
+        tail -n 8 "$LOG_FILE" | sed 's/^/  /'
+    fi
+    if [ -f "$STATE_DIR/last_run" ] && grep -q '^result=failed' "$STATE_DIR/last_run"; then
+        return 1
+    fi
+    return 0
+}
+
+cmd_list() {
+    load_config; need_rclone
+    if [ $# -eq 0 ]; then
+        printf 'Folders backed up under %s:%s\n' "$REMOTE" "$REMOTE_PATH"
+        rclone lsd "$REMOTE:$REMOTE_PATH" </dev/null || die "could not list $REMOTE:$REMOTE_PATH (has the first backup run? try: $PROG check)"
+        return 0
+    fi
+    _base=$(remote_base "$1")
+    printf 'Current mirror of "%s":\n' "$1"
+    rclone size "$_base/current" </dev/null 2>&1 | sed 's/^/  /'
+    printf 'Archived versions (UTC stamps; each holds the files that run replaced or deleted):\n'
+    _a=$(rclone lsf --dirs-only "$_base/archive" </dev/null 2>/dev/null | sed 's#/$##') || _a=
+    if [ -n "$_a" ]; then printf '%s\n' "$_a" | sed 's/^/  /'; else printf '  none\n'; fi
+}
+
+CHECK_FAIL=0
+_ok()  { printf '  [ ok ] %s\n' "$*"; }
+_bad() { printf '  [FAIL] %s\n' "$*"; CHECK_FAIL=1; }
+
+cmd_check() {
+    load_config
+    printf 'Checking setup\n'
+    if command -v rclone >/dev/null 2>&1; then
+        _ok "rclone installed ($(rclone version 2>/dev/null | head -n 1))"
+    else
+        _bad "rclone is not installed (Alpine: apk add rclone)"
+        return 1
+    fi
+    if rclone listremotes 2>/dev/null </dev/null | grep -qx "$REMOTE:"; then
+        _ok "rclone remote '$REMOTE' is configured ($RCLONE_CONFIG)"
+    else
+        _bad "rclone remote '$REMOTE' not found in $RCLONE_CONFIG - run: $PROG setup"
+    fi
+    if parse_sources; then
+        while IFS=$TAB read -r _lbl _pth; do
+            [ -n "$_lbl" ] || continue
+            if [ ! -d "$_pth" ]; then _bad "folder missing: $_pth"
+            elif ! { [ -r "$_pth" ] && [ -x "$_pth" ]; }; then _bad "folder not readable: $_pth"
+            elif [ "$ALLOW_EMPTY_SOURCE" != 1 ] && ! dir_nonempty "$_pth"; then _bad "folder is empty: $_pth"
+            else _ok "folder readable: $_pth"; fi
+        done <<EOF
+$SOURCES_PARSED
+EOF
+    else
+        _bad "$PARSE_ERR"
+    fi
+    _err=$(mktemp "${TMPDIR:-/tmp}/$PROG.XXXXXX") || die "mktemp failed"
+    if rclone lsd "$REMOTE:" --max-depth 1 --contimeout 20s --timeout 30s --retries 1 --low-level-retries 1 \
+            </dev/null >/dev/null 2>"$_err"; then
+        _ok "can reach OneDrive and the login token is valid"
+        if rclone mkdir "$REMOTE:$REMOTE_PATH" --timeout 30s --retries 1 </dev/null >/dev/null 2>"$_err"; then
+            _ok "can write to OneDrive folder '$REMOTE_PATH'"
+        else
+            _bad "cannot create/write OneDrive folder '$REMOTE_PATH': $(tail -n 1 "$_err")"
+        fi
+    else
+        _bad "cannot reach OneDrive via remote '$REMOTE': $(tail -n 1 "$_err")"
+    fi
+    rm -f "$_err"
+    if grep -q "# $PROG\$" "$CRONTAB_FILE" 2>/dev/null; then
+        _ok "schedule installed: $(grep "# $PROG\$" "$CRONTAB_FILE" | sed 's/ ONEDRIVE_BACKUP_CONF_DIR.*//')"
+    else
+        _bad "no schedule installed - run: $PROG schedule \"15 2 * * *\""
+    fi
+    if command -v pidof >/dev/null 2>&1 && pidof crond >/dev/null 2>&1; then
+        _ok "crond is running"
+    else
+        _bad "crond is not running (Alpine: rc-service crond start && rc-update add crond)"
+    fi
+    return $CHECK_FAIL
+}
+
+cmd_restore() {
+    _label=; _dest=; _ver=; _sub=; _force=0
+    while [ $# -gt 0 ]; do
+        case $1 in
+            --version) [ $# -ge 2 ] || usage_die "--version needs a value"; _ver=$2; shift ;;
+            --path)    [ $# -ge 2 ] || usage_die "--path needs a value";    _sub=$2; shift ;;
+            --force)   _force=1 ;;
+            -*)        usage_die "unknown option for restore: $1" ;;
+            *)         if [ -z "$_label" ]; then _label=$1; elif [ -z "$_dest" ]; then _dest=$1; else usage_die "too many arguments"; fi ;;
+        esac
+        shift
+    done
+    [ -n "$_label" ] && [ -n "$_dest" ] || usage_die "usage: $PROG restore <label> <destination-folder> [--path sub/path] [--version STAMP] [--force]"
+    load_config; need_rclone
+    case $_dest in /*) ;; *) _dest=$(pwd)/$_dest ;; esac
+    if [ -d "$_dest" ] && dir_nonempty "$_dest" && [ "$_force" != 1 ]; then
+        die "destination is not empty: $_dest (restore into an empty folder, or add --force to overwrite same-named files)"
+    fi
+    _from=$(remote_base "$_label")/current
+    [ -z "$_ver" ] || _from=$(remote_base "$_label")/archive/$_ver
+    _sub=$(printf '%s' "$_sub" | sed 's#^/*##; s#/*$##')
+    [ -z "$_sub" ] || _from=$_from/$_sub
+    printf 'Restoring %s -> %s\n' "$_from" "$_dest"
+    set -- copy "$_from" "$_dest" --create-empty-src-dirs --stats 10s --stats-one-line -v
+    [ ! -t 1 ] || set -- "$@" --progress
+    rclone "$@" </dev/null || die "restore failed"
+    printf 'Restore finished.\n'
+}
+
+cmd_setup() {
+    load_config; need_rclone
+    cat <<EOF
+Connect OneDrive: this opens rclone's interactive setup.
+
+  - New remote, name it:  $REMOTE
+  - Storage type:         onedrive   (type the word, or pick it from the list)
+  - Leave client_id / client_secret blank.
+  - "Use web browser to automatically authenticate?"  ->  n   (this is a server with no browser)
+  - rclone then prints a command:  rclone authorize "onedrive"
+    Run it on any computer that has a browser and rclone installed, sign in to
+    Microsoft, and paste the token it prints back here.
+  - Pick your account type (personal / business / SharePoint) and the drive.
+
+The login is stored in: $RCLONE_CONFIG
+
+EOF
+    mkdir -p "$CONF_DIR"
+    rclone config --config "$RCLONE_CONFIG"
+    [ ! -f "$RCLONE_CONFIG" ] || chmod 600 "$RCLONE_CONFIG"
+    printf '\nNow verify with:  %s check\n' "$PROG"
+}
+
+usage() {
+    cat <<EOF
+$PROG $VERSION - mirror selected folders to OneDrive, keeping old versions
+
+Usage: $PROG <command> [args]
+
+  select <folder> [label]    choose a folder to back up (repeat for more folders)
+  unselect <folder|label>    stop backing up a folder (OneDrive copy is kept)
+  sources                    show the selected folders
+  setup                      connect your OneDrive account (interactive)
+  check                      verify rclone, login, folders, OneDrive access, schedule
+  run [--dry-run]            back up now
+  schedule "<cron expr>"     run automatically, e.g. "15 2 * * *" (02:15 daily);
+                             also: schedule --show | --remove
+  status                     last run result, schedule, recent log lines
+  list [label]               what is on OneDrive (folders, or one folder's versions)
+  restore <label> <dest> [--path sub/dir] [--version STAMP] [--force]
+                             download files back from OneDrive into <dest>
+  help | version
+
+Files: $CONF_DIR/{backup.conf,sources.list,exclude.list,rclone.conf}
+EOF
+}
+
+# --------------------------------------------------------------------------
+
+[ $# -ge 1 ] || { usage; exit 64; }
+_cmd=$1; shift
+case $_cmd in
+    run)        cmd_run "$@" ;;
+    select)     cmd_select "$@" ;;
+    unselect)   cmd_unselect "$@" ;;
+    sources)    load_config; cmd_sources ;;
+    schedule)   cmd_schedule "$@" ;;
+    status)     cmd_status ;;
+    list)       cmd_list "$@" ;;
+    check)      cmd_check ;;
+    restore)    cmd_restore "$@" ;;
+    setup)      cmd_setup ;;
+    help|-h|--help) usage ;;
+    version|-V|--version) printf '%s %s\n' "$PROG" "$VERSION" ;;
+    *)          usage_die "unknown command: $_cmd" ;;
+esac

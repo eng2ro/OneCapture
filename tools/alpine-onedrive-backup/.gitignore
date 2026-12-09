@@ -1,0 +1,4 @@
+# holds the OneDrive login token - never commit
+.env
+data/
+rclone.conf

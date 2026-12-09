@@ -1,0 +1,39 @@
+# /etc/onedrive-backup/backup.conf
+# Shell-style KEY=value settings. Every line is optional; the values shown are the defaults.
+# (Docker users: configure through .env / docker-compose.yml instead - see README.)
+
+# Name of the rclone remote created by `onedrive-backup setup`.
+#REMOTE=onedrive
+
+# Folder on OneDrive that holds the backups. Each selected folder gets its own
+# sub-folder (<REMOTE_PATH>/<label>/current and .../archive/<date>).
+#REMOTE_PATH=Backups/myserver
+
+# How many days to keep old versions of changed/deleted files. 0 = keep forever.
+#RETENTION_DAYS=30
+
+# Parallel uploads. Raise on fast links, lower on weak ones.
+#TRANSFERS=4
+
+# Cap upload speed, e.g. 2M (2 MiB/s), or a timetable: "08:00,512k 19:00,off".
+#BWLIMIT=
+
+# Extra rclone flags, space separated. Examples:
+#   --copy-links         follow symlinks (by default symlinks are skipped)
+#   --max-size 2G        skip files larger than 2 GiB
+#EXTRA_FLAGS=
+
+# Patterns to skip (rclone filter syntax), one per line.
+#EXCLUDE_FILE=/etc/onedrive-backup/exclude.list
+
+# Safety net: a folder that is empty (e.g. a disk that failed to mount) is NOT mirrored,
+# because that would move every file on OneDrive into the archive. Set to 1 to allow it.
+#ALLOW_EMPTY_SOURCE=0
+
+# Optional dead-man's-switch (healthchecks.io style). The URL is fetched after a successful
+# run, and URL + "/fail" after a failed one.
+#HEALTHCHECK_URL=https://hc-ping.com/your-uuid-here
+
+# Where state and the log live.
+#STATE_DIR=/var/lib/onedrive-backup
+#LOG_FILE=/var/log/onedrive-backup.log
